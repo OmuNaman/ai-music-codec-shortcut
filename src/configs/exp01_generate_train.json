@@ -1,0 +1,9 @@
+{
+  "action": "generate",
+  "split": "train",
+  "generators": [
+    "encodec24",
+    "encodec15",
+    "griffinmel"
+  ]
+}

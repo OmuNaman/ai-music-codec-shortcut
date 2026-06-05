@@ -1,0 +1,200 @@
+{
+  "action": "batch",
+  "cells": [
+    {
+      "action": "train",
+      "exp_id": "linear_clean_clean_s0",
+      "detector": "linear",
+      "train_condition": "clean",
+      "seed": 0,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": true
+    },
+    {
+      "action": "train",
+      "exp_id": "linear_clean_clean_s1",
+      "detector": "linear",
+      "train_condition": "clean",
+      "seed": 1,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": true
+    },
+    {
+      "action": "train",
+      "exp_id": "linear_clean_clean_s2",
+      "detector": "linear",
+      "train_condition": "clean",
+      "seed": 2,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": true
+    },
+    {
+      "action": "train",
+      "exp_id": "linear_clean_clean_s3",
+      "detector": "linear",
+      "train_condition": "clean",
+      "seed": 3,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": true
+    },
+    {
+      "action": "train",
+      "exp_id": "linear_clean_clean_s4",
+      "detector": "linear",
+      "train_condition": "clean",
+      "seed": 4,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": true
+    },
+    {
+      "action": "train",
+      "exp_id": "cnn_clean_clean_s0",
+      "detector": "cnn",
+      "train_condition": "clean",
+      "seed": 0,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": true
+    },
+    {
+      "action": "train",
+      "exp_id": "cnn_clean_clean_s1",
+      "detector": "cnn",
+      "train_condition": "clean",
+      "seed": 1,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": true
+    },
+    {
+      "action": "train",
+      "exp_id": "cnn_clean_clean_s2",
+      "detector": "cnn",
+      "train_condition": "clean",
+      "seed": 2,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": true
+    },
+    {
+      "action": "train",
+      "exp_id": "cnn_clean_clean_s3",
+      "detector": "cnn",
+      "train_condition": "clean",
+      "seed": 3,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": true
+    },
+    {
+      "action": "train",
+      "exp_id": "cnn_clean_clean_s4",
+      "detector": "cnn",
+      "train_condition": "clean",
+      "seed": 4,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": true
+    },
+    {
+      "action": "train",
+      "exp_id": "mert_clean_clean_s0",
+      "detector": "mert",
+      "train_condition": "clean",
+      "seed": 0,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": true
+    },
+    {
+      "action": "train",
+      "exp_id": "mert_clean_clean_s1",
+      "detector": "mert",
+      "train_condition": "clean",
+      "seed": 1,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": true
+    },
+    {
+      "action": "train",
+      "exp_id": "mert_clean_clean_s2",
+      "detector": "mert",
+      "train_condition": "clean",
+      "seed": 2,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": true
+    },
+    {
+      "action": "train",
+      "exp_id": "mert_clean_clean_s3",
+      "detector": "mert",
+      "train_condition": "clean",
+      "seed": 3,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": true
+    },
+    {
+      "action": "train",
+      "exp_id": "mert_clean_clean_s4",
+      "detector": "mert",
+      "train_condition": "clean",
+      "seed": 4,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": true
+    }
+  ]
+}

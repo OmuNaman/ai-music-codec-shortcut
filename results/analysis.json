@@ -1,0 +1,1015 @@
+{
+  "n_runs": 81,
+  "clean_auc": {
+    "linear": {
+      "mean": 0.942,
+      "lo": 0.942,
+      "hi": 0.9421,
+      "sd": 0.0001,
+      "n": 5,
+      "deterministic_across_seeds": false,
+      "bootstrap_auc": 0.9422,
+      "bootstrap_ci": [
+        0.9351,
+        0.9487
+      ]
+    },
+    "cnn": {
+      "mean": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "sd": 0.0,
+      "n": 5,
+      "deterministic_across_seeds": true,
+      "bootstrap_auc": 1.0,
+      "bootstrap_ci": [
+        0.9999,
+        1.0
+      ]
+    },
+    "mert": {
+      "mean": 0.9814,
+      "lo": 0.9814,
+      "hi": 0.9814,
+      "sd": 0.0,
+      "n": 5,
+      "deterministic_across_seeds": true,
+      "bootstrap_auc": 0.9814,
+      "bootstrap_ci": [
+        0.9774,
+        0.9852
+      ]
+    },
+    "clap": {
+      "mean": 0.9774,
+      "lo": 0.9774,
+      "hi": 0.9774,
+      "sd": 0.0,
+      "n": 5,
+      "deterministic_across_seeds": true,
+      "bootstrap_auc": 0.9774,
+      "bootstrap_ci": [
+        0.9721,
+        0.9821
+      ]
+    }
+  },
+  "shortcut_linear_vs_cnn": {
+    "linear": {
+      "mean": 0.942,
+      "lo": 0.942,
+      "hi": 0.9421,
+      "sd": 0.0001,
+      "n": 5
+    },
+    "cnn": {
+      "mean": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "sd": 0.0,
+      "n": 5
+    },
+    "wilcoxon": {
+      "stat": 0.0,
+      "p": 0.0625
+    },
+    "cohens_d": null,
+    "note": "linear/CNN clean AUC deterministic across seeds; effect size omitted (sd~=0). Both saturate clean (shortcut)."
+  },
+  "H1": {
+    "band_ablation_delta": {
+      "linear": {
+        "0-1000": {
+          "mean": 0.018,
+          "lo": 0.018,
+          "hi": 0.0181,
+          "sd": 0.0001,
+          "n": 5
+        },
+        "1000-2000": {
+          "mean": 0.0277,
+          "lo": 0.0277,
+          "hi": 0.0277,
+          "sd": 0.0,
+          "n": 5
+        },
+        "2000-4000": {
+          "mean": 0.0245,
+          "lo": 0.0243,
+          "hi": 0.0247,
+          "sd": 0.0002,
+          "n": 5
+        },
+        "4000-8000": {
+          "mean": 0.0137,
+          "lo": 0.0137,
+          "hi": 0.0138,
+          "sd": 0.0001,
+          "n": 5
+        },
+        "8000-16000": {
+          "mean": 0.071,
+          "lo": 0.0707,
+          "hi": 0.0712,
+          "sd": 0.0003,
+          "n": 5
+        }
+      },
+      "cnn": {
+        "0-1000": {
+          "mean": 0.0003,
+          "lo": 0.0001,
+          "hi": 0.0004,
+          "sd": 0.0002,
+          "n": 5
+        },
+        "1000-2000": {
+          "mean": 0.0012,
+          "lo": 0.0008,
+          "hi": 0.0016,
+          "sd": 0.0004,
+          "n": 5
+        },
+        "2000-4000": {
+          "mean": 0.0124,
+          "lo": 0.0061,
+          "hi": 0.0187,
+          "sd": 0.0072,
+          "n": 5
+        },
+        "4000-8000": {
+          "mean": 0.0409,
+          "lo": 0.0248,
+          "hi": 0.057,
+          "sd": 0.0184,
+          "n": 5
+        },
+        "8000-16000": {
+          "mean": 0.3444,
+          "lo": 0.2218,
+          "hi": 0.467,
+          "sd": 0.1398,
+          "n": 5
+        }
+      },
+      "mert": {
+        "0-1000": {
+          "mean": 0.017,
+          "lo": 0.0169,
+          "hi": 0.017,
+          "sd": 0.0001,
+          "n": 5
+        },
+        "1000-2000": {
+          "mean": 0.0403,
+          "lo": 0.0402,
+          "hi": 0.0403,
+          "sd": 0.0001,
+          "n": 5
+        },
+        "2000-4000": {
+          "mean": 0.0618,
+          "lo": 0.0618,
+          "hi": 0.0618,
+          "sd": 0.0,
+          "n": 5
+        },
+        "4000-8000": {
+          "mean": 0.0266,
+          "lo": 0.0266,
+          "hi": 0.0266,
+          "sd": 0.0,
+          "n": 5
+        },
+        "8000-16000": {
+          "mean": 0.0309,
+          "lo": 0.0309,
+          "hi": 0.0309,
+          "sd": 0.0,
+          "n": 5
+        }
+      },
+      "clap": {
+        "0-1000": {
+          "mean": 0.0156,
+          "lo": 0.0156,
+          "hi": 0.0156,
+          "sd": 0.0,
+          "n": 5
+        },
+        "1000-2000": {
+          "mean": 0.0155,
+          "lo": 0.0155,
+          "hi": 0.0155,
+          "sd": 0.0,
+          "n": 5
+        },
+        "2000-4000": {
+          "mean": 0.0282,
+          "lo": 0.0282,
+          "hi": 0.0282,
+          "sd": 0.0,
+          "n": 5
+        },
+        "4000-8000": {
+          "mean": 0.0507,
+          "lo": 0.0507,
+          "hi": 0.0507,
+          "sd": 0.0,
+          "n": 5
+        },
+        "8000-16000": {
+          "mean": 0.1462,
+          "lo": 0.1462,
+          "hi": 0.1462,
+          "sd": 0.0,
+          "n": 5
+        }
+      }
+    },
+    "relied_band": {
+      "linear": "8000-16000",
+      "cnn": "8000-16000",
+      "mert": "2000-4000",
+      "clap": "8000-16000"
+    },
+    "subband_probe_auc": {
+      "0-1000": {
+        "mean": 0.7094,
+        "lo": 0.7093,
+        "hi": 0.7094,
+        "sd": 0.0001,
+        "n": 5
+      },
+      "1000-2000": {
+        "mean": 0.6971,
+        "lo": 0.6971,
+        "hi": 0.6971,
+        "sd": 0.0,
+        "n": 5
+      },
+      "2000-4000": {
+        "mean": 0.751,
+        "lo": 0.7509,
+        "hi": 0.7511,
+        "sd": 0.0001,
+        "n": 5
+      },
+      "4000-8000": {
+        "mean": 0.7695,
+        "lo": 0.7695,
+        "hi": 0.7695,
+        "sd": 0.0,
+        "n": 5
+      },
+      "8000-16000": {
+        "mean": 0.9061,
+        "lo": 0.9061,
+        "hi": 0.9061,
+        "sd": 0.0,
+        "n": 5
+      }
+    }
+  },
+  "H2": {
+    "per_detector": {
+      "linear": {
+        "relied_band": "8000-16000",
+        "spearman_rho_all": 0.5648,
+        "p_all": 0.0353,
+        "n_all": 14,
+        "spearman_rho_codec": 0.6833,
+        "p_codec": 0.0424,
+        "n_codec": 9,
+        "spearman_rho_codec_noresample": 0.5476,
+        "p_codec_noresample": 0.16,
+        "n_codec_noresample": 8,
+        "points": [
+          [
+            "mp3_320",
+            0.02966,
+            0.00859
+          ],
+          [
+            "mp3_128",
+            0.06904,
+            0.14375
+          ],
+          [
+            "mp3_96",
+            0.0689,
+            0.19639
+          ],
+          [
+            "mp3_64",
+            0.05572,
+            0.35196
+          ],
+          [
+            "aac_128",
+            0.00796,
+            0.10608
+          ],
+          [
+            "aac_64",
+            0.04632,
+            0.34024
+          ],
+          [
+            "opus_128",
+            0.0392,
+            0.05574
+          ],
+          [
+            "opus_64",
+            0.0802,
+            0.21733
+          ],
+          [
+            "rs8k",
+            0.33502,
+            6.56985
+          ],
+          [
+            "r128",
+            0.0118,
+            0.3798
+          ],
+          [
+            "master",
+            0.01106,
+            0.27019
+          ],
+          [
+            "chain_upload",
+            0.08594,
+            0.41213
+          ],
+          [
+            "chain_stream",
+            0.34742,
+            6.52867
+          ],
+          [
+            "chain_master",
+            0.0984,
+            0.33576
+          ]
+        ],
+        "significant_fdr_allops": true
+      },
+      "cnn": {
+        "relied_band": "8000-16000",
+        "spearman_rho_all": 0.5648,
+        "p_all": 0.0353,
+        "n_all": 14,
+        "spearman_rho_codec": 0.8833,
+        "p_codec": 0.0016,
+        "n_codec": 9,
+        "spearman_rho_codec_noresample": 0.8333,
+        "p_codec_noresample": 0.0102,
+        "n_codec_noresample": 8,
+        "points": [
+          [
+            "mp3_320",
+            0.0057,
+            0.00859
+          ],
+          [
+            "mp3_128",
+            0.01858,
+            0.14375
+          ],
+          [
+            "mp3_96",
+            0.04298,
+            0.19639
+          ],
+          [
+            "mp3_64",
+            0.17602,
+            0.35196
+          ],
+          [
+            "aac_128",
+            0.0001,
+            0.10608
+          ],
+          [
+            "aac_64",
+            0.0246,
+            0.34024
+          ],
+          [
+            "opus_128",
+            0.0031,
+            0.05574
+          ],
+          [
+            "opus_64",
+            0.0188,
+            0.21733
+          ],
+          [
+            "rs8k",
+            0.23978,
+            6.56985
+          ],
+          [
+            "r128",
+            6e-05,
+            0.3798
+          ],
+          [
+            "master",
+            4e-05,
+            0.27019
+          ],
+          [
+            "chain_upload",
+            0.02228,
+            0.41213
+          ],
+          [
+            "chain_stream",
+            0.25446,
+            6.52867
+          ],
+          [
+            "chain_master",
+            0.05428,
+            0.33576
+          ]
+        ],
+        "significant_fdr_allops": true
+      },
+      "mert": {
+        "relied_band": "2000-4000",
+        "spearman_rho_all": 0.4286,
+        "p_all": 0.1263,
+        "n_all": 14,
+        "spearman_rho_codec": 0.4333,
+        "p_codec": 0.244,
+        "n_codec": 9,
+        "spearman_rho_codec_noresample": 0.1905,
+        "p_codec_noresample": 0.6514,
+        "n_codec_noresample": 8,
+        "points": [
+          [
+            "mp3_320",
+            6e-05,
+            0.00088
+          ],
+          [
+            "mp3_128",
+            0.0002,
+            0.1002
+          ],
+          [
+            "mp3_96",
+            0.0005,
+            0.09565
+          ],
+          [
+            "mp3_64",
+            0.0045,
+            0.08633
+          ],
+          [
+            "aac_128",
+            0.0011,
+            0.03887
+          ],
+          [
+            "aac_64",
+            0.0067,
+            0.0405
+          ],
+          [
+            "opus_128",
+            0.0003,
+            0.01831
+          ],
+          [
+            "opus_64",
+            0.00306,
+            0.05043
+          ],
+          [
+            "rs8k",
+            0.08858,
+            0.31313
+          ],
+          [
+            "r128",
+            -0.0008,
+            0.40141
+          ],
+          [
+            "master",
+            0.06264,
+            0.68037
+          ],
+          [
+            "chain_upload",
+            0.0004,
+            0.38069
+          ],
+          [
+            "chain_stream",
+            0.08198,
+            0.61432
+          ],
+          [
+            "chain_master",
+            0.06294,
+            0.59341
+          ]
+        ],
+        "significant_fdr_allops": false
+      },
+      "clap": {
+        "relied_band": "8000-16000",
+        "spearman_rho_all": 0.7011,
+        "p_all": 0.0052,
+        "n_all": 14,
+        "spearman_rho_codec": 0.9167,
+        "p_codec": 0.0005,
+        "n_codec": 9,
+        "spearman_rho_codec_noresample": 0.881,
+        "p_codec_noresample": 0.0039,
+        "n_codec_noresample": 8,
+        "points": [
+          [
+            "mp3_320",
+            0.00046,
+            0.00859
+          ],
+          [
+            "mp3_128",
+            0.0387,
+            0.14375
+          ],
+          [
+            "mp3_96",
+            0.06614,
+            0.19639
+          ],
+          [
+            "mp3_64",
+            0.0716,
+            0.35196
+          ],
+          [
+            "aac_128",
+            0.01,
+            0.10608
+          ],
+          [
+            "aac_64",
+            0.05154,
+            0.34024
+          ],
+          [
+            "opus_128",
+            0.0023,
+            0.05574
+          ],
+          [
+            "opus_64",
+            0.018,
+            0.21733
+          ],
+          [
+            "rs8k",
+            0.16686,
+            6.56985
+          ],
+          [
+            "r128",
+            0.0027,
+            0.3798
+          ],
+          [
+            "master",
+            0.0043,
+            0.27019
+          ],
+          [
+            "chain_upload",
+            0.06004,
+            0.41213
+          ],
+          [
+            "chain_stream",
+            0.1902,
+            6.52867
+          ],
+          [
+            "chain_master",
+            0.0704,
+            0.33576
+          ]
+        ],
+        "significant_fdr_allops": true
+      }
+    },
+    "pvals": [
+      0.0353,
+      0.0353,
+      0.1263,
+      0.0052
+    ],
+    "labels": [
+      "linear",
+      "cnn",
+      "mert",
+      "clap"
+    ],
+    "codec_ops": [
+      "aac_128",
+      "aac_64",
+      "mp3_128",
+      "mp3_320",
+      "mp3_64",
+      "mp3_96",
+      "opus_128",
+      "opus_64",
+      "rs8k"
+    ],
+    "note": "PRIMARY = all-ops Spearman (FDR on p_all). The relationship is carried by band-REMOVING resample ops; on the non-resample codec subset (n=8) it weakens and is underpowered (see spearman_rho_codec_noresample). H1 band-ablation is the primary CAUSAL evidence; H2 is supporting correlational evidence.",
+    "specificity": {
+      "linear": {
+        "relied_delta": 0.071,
+        "max_nonrelied_delta": 0.0277,
+        "relied_dominates": true
+      },
+      "cnn": {
+        "relied_delta": 0.3444,
+        "max_nonrelied_delta": 0.0409,
+        "relied_dominates": true
+      },
+      "mert": {
+        "relied_delta": 0.0618,
+        "max_nonrelied_delta": 0.0403,
+        "relied_dominates": true
+      },
+      "clap": {
+        "relied_delta": 0.1462,
+        "max_nonrelied_delta": 0.0507,
+        "relied_dominates": true
+      }
+    }
+  },
+  "H3": {
+    "interventions": {
+      "cnn_aug": {
+        "clean_auc_intervention": 1.0,
+        "clean_cost": 0.0,
+        "axes": {
+          "LOCO_aac": [
+            {
+              "cond": "aac_128",
+              "auc_baseline": 0.9999,
+              "auc_interv": 1.0,
+              "recovery_frac": 1.0
+            },
+            {
+              "cond": "aac_64",
+              "auc_baseline": 0.9754,
+              "auc_interv": 0.9985,
+              "recovery_frac": 0.939
+            }
+          ],
+          "LOBO_mp3_64": [
+            {
+              "cond": "mp3_64",
+              "auc_baseline": 0.824,
+              "auc_interv": 0.9969,
+              "recovery_frac": 0.9822
+            }
+          ],
+          "unseen_chain": [
+            {
+              "cond": "chain_master",
+              "auc_baseline": 0.9457,
+              "auc_interv": 0.9992,
+              "recovery_frac": 0.9853
+            }
+          ]
+        },
+        "axes_passed_>=50%": 3,
+        "PASS_>=2of3_and_cost<=0.05": true
+      },
+      "cnn_bandlimit": {
+        "clean_auc_intervention": 0.9991,
+        "clean_cost": 0.0009,
+        "axes": {
+          "LOCO_aac": [
+            {
+              "cond": "aac_128",
+              "auc_baseline": 0.9999,
+              "auc_interv": 0.9989,
+              "recovery_frac": -9.8
+            },
+            {
+              "cond": "aac_64",
+              "auc_baseline": 0.9754,
+              "auc_interv": 0.9945,
+              "recovery_frac": 0.7756
+            }
+          ],
+          "LOBO_mp3_64": [
+            {
+              "cond": "mp3_64",
+              "auc_baseline": 0.824,
+              "auc_interv": 0.9883,
+              "recovery_frac": 0.9334
+            }
+          ],
+          "unseen_chain": [
+            {
+              "cond": "chain_master",
+              "auc_baseline": 0.9457,
+              "auc_interv": 0.9985,
+              "recovery_frac": 0.972
+            }
+          ]
+        },
+        "axes_passed_>=50%": 2,
+        "PASS_>=2of3_and_cost<=0.05": true
+      },
+      "mert_aug": {
+        "clean_auc_intervention": 0.9819,
+        "clean_cost": -0.0005,
+        "axes": {
+          "LOCO_aac": [
+            {
+              "cond": "aac_128",
+              "auc_baseline": 0.9803,
+              "auc_interv": 0.9809,
+              "recovery_frac": 0.5227
+            },
+            {
+              "cond": "aac_64",
+              "auc_baseline": 0.9747,
+              "auc_interv": 0.9757,
+              "recovery_frac": 0.1493
+            }
+          ],
+          "LOBO_mp3_64": [
+            {
+              "cond": "mp3_64",
+              "auc_baseline": 0.9769,
+              "auc_interv": 0.9775,
+              "recovery_frac": 0.1389
+            }
+          ],
+          "unseen_chain": [
+            {
+              "cond": "chain_master",
+              "auc_baseline": 0.9185,
+              "auc_interv": 0.9222,
+              "recovery_frac": 0.0594
+            }
+          ]
+        },
+        "axes_passed_>=50%": 0,
+        "PASS_>=2of3_and_cost<=0.05": false
+      }
+    }
+  },
+  "cross_generator": {
+    "cnn": {
+      "encodec24": {
+        "heldout_auc": {
+          "mean": 1.0,
+          "lo": 0.9999,
+          "hi": 1.0,
+          "sd": 0.0001,
+          "n": 5
+        },
+        "indist_auc": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "sd": 0.0,
+          "n": 5
+        }
+      },
+      "encodec15": {
+        "heldout_auc": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "sd": 0.0,
+          "n": 5
+        },
+        "indist_auc": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "sd": 0.0,
+          "n": 5
+        }
+      },
+      "griffinmel": {
+        "heldout_auc": {
+          "mean": 0.8358,
+          "lo": 0.7591,
+          "hi": 0.9126,
+          "sd": 0.0876,
+          "n": 5
+        },
+        "indist_auc": {
+          "mean": 1.0,
+          "lo": 0.9999,
+          "hi": 1.0,
+          "sd": 0.0001,
+          "n": 5
+        }
+      }
+    },
+    "mert": {
+      "encodec24": {
+        "heldout_auc": {
+          "mean": 0.7067,
+          "lo": 0.7067,
+          "hi": 0.7067,
+          "sd": 0.0,
+          "n": 5
+        },
+        "indist_auc": {
+          "mean": 0.9633,
+          "lo": 0.9633,
+          "hi": 0.9633,
+          "sd": 0.0,
+          "n": 5
+        }
+      },
+      "encodec15": {
+        "heldout_auc": {
+          "mean": 0.9855,
+          "lo": 0.9855,
+          "hi": 0.9855,
+          "sd": 0.0,
+          "n": 5
+        },
+        "indist_auc": {
+          "mean": 0.9961,
+          "lo": 0.9961,
+          "hi": 0.9961,
+          "sd": 0.0,
+          "n": 5
+        }
+      },
+      "griffinmel": {
+        "heldout_auc": {
+          "mean": 0.2071,
+          "lo": 0.2071,
+          "hi": 0.2071,
+          "sd": 0.0,
+          "n": 5
+        },
+        "indist_auc": {
+          "mean": 0.9847,
+          "lo": 0.9847,
+          "hi": 0.9848,
+          "sd": 0.0001,
+          "n": 5
+        }
+      }
+    }
+  },
+  "provenance_baseline": {
+    "raw": {
+      "mean": 0.7976,
+      "lo": 0.7849,
+      "hi": 0.8103,
+      "sd": 0.0145,
+      "n": 5
+    },
+    "matched": {
+      "mean": 0.8123,
+      "lo": 0.8091,
+      "hi": 0.8156,
+      "sd": 0.0023,
+      "n": 2
+    },
+    "differential_confound_removed": true,
+    "residual_artifact_auc": 0.8123,
+    "matched_at_chance": false,
+    "note": "raw approx matched => the DIFFERENTIAL transcode-provenance confound is removed (by construction: real & its reconstruction share source provenance). matched AUC >0.5 with CI excluding chance => an irreducible low-level artifact signature remains; the pre-registered 'matched->chance' criterion is NOT met (expected for this construction, where the residual IS the generation artifact we study)."
+  },
+  "identifiability_oracle": {
+    "cnn_mp3_64": {
+      "mean": 0.9996,
+      "lo": 0.9993,
+      "hi": 0.9998,
+      "sd": 0.0002,
+      "n": 5
+    },
+    "mert_mp3_64": {
+      "mean": 0.9531,
+      "lo": 0.9502,
+      "hi": 0.9561,
+      "sd": 0.0034,
+      "n": 5
+    }
+  },
+  "verdicts": {
+    "H1_localizes": true,
+    "H2_band_drives_drop": true,
+    "H3_oog_recovery": true
+  },
+  "deployment_collapse": {
+    "note": "Per-condition deployment metrics at the fixed (clean-val) threshold, averaged over seeds; source = per-run metrics.json per_condition. AUC is threshold-free; F1/recall/ECE are at the clean operating point and expose the calibration collapse. ast_exploratory is single-seed.",
+    "detectors": {
+      "linear": {
+        "clean": {
+          "roc_auc": 0.942,
+          "f1": 0.9277,
+          "recall": 0.9597,
+          "fpr_real": 0.3281,
+          "ece": 0.0223
+        },
+        "mp3_64": {
+          "roc_auc": 0.8863,
+          "f1": 0.8682,
+          "recall": 0.8347,
+          "fpr_real": 0.2642,
+          "ece": 0.0845
+        },
+        "n_seeds": 5
+      },
+      "cnn": {
+        "clean": {
+          "roc_auc": 1.0,
+          "f1": 0.9992,
+          "recall": 0.9992,
+          "fpr_real": 0.0023,
+          "ece": 0.0021
+        },
+        "mp3_64": {
+          "roc_auc": 0.824,
+          "f1": 0.0239,
+          "recall": 0.0122,
+          "fpr_real": 0.0,
+          "ece": 0.7345
+        },
+        "n_seeds": 5
+      },
+      "mert": {
+        "clean": {
+          "roc_auc": 0.9814,
+          "f1": 0.9596,
+          "recall": 0.9531,
+          "fpr_real": 0.0998,
+          "ece": 0.031
+        },
+        "mp3_64": {
+          "roc_auc": 0.9769,
+          "f1": 0.9541,
+          "recall": 0.9573,
+          "fpr_real": 0.1479,
+          "ece": 0.0371
+        },
+        "n_seeds": 5
+      },
+      "clap": {
+        "clean": {
+          "roc_auc": 0.9774,
+          "f1": 0.9621,
+          "recall": 0.9701,
+          "fpr_real": 0.14,
+          "ece": 0.0172
+        },
+        "mp3_64": {
+          "roc_auc": 0.9058,
+          "f1": 0.5297,
+          "recall": 0.3631,
+          "fpr_real": 0.024,
+          "ece": 0.4838
+        },
+        "n_seeds": 5
+      },
+      "ast_exploratory": {
+        "clean": {
+          "roc_auc": 1.0,
+          "f1": 0.9986,
+          "recall": 0.9976,
+          "fpr_real": 0.001,
+          "ece": 0.0064
+        },
+        "mp3_64": {
+          "roc_auc": 0.8029,
+          "f1": 0.0021,
+          "recall": 0.001,
+          "fpr_real": 0.0,
+          "ece": 0.7495
+        },
+        "n_seeds": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "action": "generate",
+  "split": "test",
+  "generators": [
+    "encodec24",
+    "encodec15",
+    "griffinmel"
+  ],
+  "smoke": true
+}

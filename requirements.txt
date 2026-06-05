@@ -1,0 +1,19 @@
+# Experiment pipeline runs on Modal (serverless GPU). Install Modal locally, then `modal setup`.
+modal
+# --- deps installed inside the Modal container image (see src/modal_app.py) ---
+numpy<2
+protobuf>=4.25.1,<5
+scipy==1.13.1
+scikit-learn==1.5.2
+soundfile==0.12.1
+librosa==0.10.2.post1
+torch==2.4.1
+torchaudio==2.4.1
+transformers==4.44.2
+huggingface_hub==0.25.2
+datasets==2.21.0
+tqdm
+# --- local analysis + figures ---
+matplotlib
+pillow
+google-genai   # only for the PaperBanana-style diagrams (src/pb_generate.py, src/edit_image.py)

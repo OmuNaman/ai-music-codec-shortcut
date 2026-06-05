@@ -1,0 +1,6 @@
+{
+  "action": "prepare",
+  "smoke": true,
+  "n_tracks": 30,
+  "segs_per_track": 2
+}

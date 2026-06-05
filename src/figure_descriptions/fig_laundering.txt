@@ -1,0 +1,23 @@
+Real-World Audio Laundering Pipeline: How Upload and Streaming Strip the Codec Shortcut
+IMPORTANT: Pure white background (#FFFFFF). No gray tint, no gradient. Clean academic illustration, flat pastel fills, thin dark-gray borders, sans-serif labels.
+
+== CONTEXT ==
+A threat-model figure for an ML/audio paper. An AI-generated song almost never reaches a listener as the raw generator output: it is transcoded, resampled, loudness-normalized, lightly mastered, and often re-encoded several times by upload/streaming pipelines. This figure shows that processing chain as a left-to-right pipeline and shows that it progressively erases the high-frequency [8-16 kHz] band the detector secretly relies on, causing collapse at inference. Audience: ML/audio researchers.
+
+== LAYOUT ==
+A single horizontal left-to-right pipeline across the top two-thirds of the canvas (5 processing stages connected by arrows), with a small "log-mel spectrogram" strip BELOW each stage showing the top [8-16 kHz] band fading from solid red (intact) on the left to pale/empty on the right. A bold title at top-left. A single conclusion box at the far right.
+
+== COMPONENTS ==
+1. Rounded rectangle / pale green (#D9EAD3) / label "AI song (raw generator output)  -  [8-16 kHz] codec artifact intact" / far left start of the pipeline.
+2. Rounded rectangle / pale yellow (#FFF2CC) / label "Lossy transcode\nMP3 / AAC / Opus\n(320 -> 64 kbps)" / stage 2.
+3. Rounded rectangle / pale yellow (#FFF2CC) / label "Resample\n44.1 kHz -> 16 / 8 kHz" / stage 3.
+4. Rounded rectangle / pale orange (#FCE5CD) / label "EBU R128\nloudness norm\n+ light mastering (EQ, limiter)" / stage 4.
+5. Rounded rectangle / pale orange (#FCE5CD) / label "Multi-step\nre-encode chain\n(upload + streaming)" / stage 5.
+6. Rounded rectangle / pale red (#F4CCCC) / bold label "Detector sees laundered audio\nrelied band gone -> COLLAPSE\nF1 1.0 -> 0.002" / far right, end of the pipeline.
+7. A row of five small "spectrogram" icons (one under each of stages 1-5): each a small rectangle with 4-5 horizontal frequency bands; the TOP band is the [8-16 kHz] band. Under stage 1 the top band is solid red; it fades stage by stage and is gone (white) by stage 5. Tiny axis hint "freq ^" on the leftmost icon and a small shared label "top band = [8-16 kHz] artifact".
+
+== CONNECTIONS ==
+Solid black arrows left-to-right connecting components 1 -> 2 -> 3 -> 4 -> 5 -> 6 (the main pipeline). Thin gray dotted vertical tick from each pipeline stage down to its spectrogram icon (7). A thin red arrow over the spectrogram row pointing right, labeled "high-frequency artifact progressively erased".
+
+== STYLE ==
+Clean academic illustration, flat pastel fills, thin dark-gray (#444) borders, sans-serif labels, generous white space, pure white background. No 3D, no shadows, no photographic elements. Keep every label fully inside its box; prefer short two-line labels over long single lines.

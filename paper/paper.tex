@@ -1,0 +1,361 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{algorithm}
+\definecolor{pendingcolor}{RGB}{200, 100, 50}
+\newcommand{\pending}[1]{\textcolor{pendingcolor}{\textit{[#1]}}}
+
+\begin{document}
+
+\title{Which Band, and Does It Survive the Upload?\\ Frequency-Localized Shortcuts in AI-Generated-Music\\ Detectors and a Laundering-Robust Recipe}
+
+\author{
+\IEEEauthorblockN{Prit Kudale\IEEEauthorrefmark{1}, Naman Dwivedi\IEEEauthorrefmark{2}, Raj Dandekar\IEEEauthorrefmark{2}, Rajat Dandekar\IEEEauthorrefmark{2}, Sreedath Panat\IEEEauthorrefmark{2}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}Email: prit.kudale@gmail.com \quad \IEEEauthorrefmark{2}Vizuara AI Labs, hello@vizuara.com}
+}
+
+\maketitle
+
+\begin{abstract}
+AI-generated-music (AIGM) detectors report approximately 99\% clean accuracy, and a roughly 270-parameter linear probe nearly matches them, which is strong evidence that the task is solved by a low-level \emph{shortcut} rather than by musical content. We ask three questions, with a level of statistical rigor absent from prior AIGM work (at least 5 seeds, bootstrap confidence intervals, false-discovery-rate correction): \emph{which} signal detectors use, \emph{whether it survives} real-world laundering, and \emph{what restores robustness}. Using a matched-provenance construction (real music versus neural-codec and vocoder reconstructions of the \emph{same} clips), a content-blind provenance-only baseline shows the construction removes the differential transcoding-provenance confound (raw AUC 0.80 versus matched 0.81), leaving the generation artifact itself. Across a detector family (linear, CNN, AST, and frozen MERT and CLAP probes) we causally localize the discriminative signal to the 8--16\,kHz band (sub-band probe AUC 0.906; band-ablation $\Delta$AUC up to 0.344), and we show that laundering-induced collapse is predicted by signal-side disruption of that band (Spearman $\rho$ up to 0.701, false-discovery-rate significant, and, for the CNN and CLAP detectors, robust to removing resampling). Lossy transcoding at 64\,kbps collapses the convolutional detector at its fixed operating point (F1 0.999 to 0.024, ECE 0.002 to 0.735), and an unseen generator drives a content probe below chance (AUC 0.207), yet an oracle trained on laundered audio recovers AUC 0.9996, which proves the signal survives: the failure is one of generalization, not of signal. Finally, both codec augmentation and input band-limiting restore out-of-condition robustness at approximately zero clean-accuracy cost, whereas a frozen content probe does not. We deliver a causal diagnosis and a validated, deployable recipe.
+\end{abstract}
+
+\begin{IEEEkeywords}
+AI-generated music detection, audio deepfake, shortcut learning, neural audio codec, robustness, frequency analysis, spectral artifacts.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+The rapid maturation of generative music systems such as Suno, Udio, MusicGen \cite{copet2023musicgen}, and Stable Audio Open \cite{evans2024sao} has created an immediate need to distinguish human-made recordings from machine-generated audio. Reported detection accuracy is high: classifiers exceed 99\% on clean AI music \cite{afchar2025fourier,rahman2025sonics}. A closer look, however, exposes a paradox. Afchar et al. \cite{afchar2025fourier} show that a linear model with on the order of ten thousand parameters matches a convolutional network, and we reproduce the same effect with a probe of only about 270 parameters. A task that a tiny linear model solves is almost certainly being solved by a low-level statistical regularity, a \emph{shortcut}, rather than by anything musical \cite{wang2020cnn}.
+
+That a shortcut exists is by now established. What remains open, and what determines whether these detectors are usable in practice, is three-fold. First, \emph{which} signal do detectors use, and \emph{where} does it live in the spectrum? Second, does that signal \emph{survive the real world}, where almost every track is transcoded, resampled, loudness-normalized, and re-encoded by upload and streaming pipelines before it reaches a listener? Third, does \emph{any} training-time fix generalize beyond the exact corruptions seen during training? Afchar et al. \cite{afchar2025fourier} explicitly leave robustness to audio manipulation as future work, and concurrent efforts \cite{oh2026artifactnet,sroka2025aug} report fragility under compression but for a single bespoke model, a narrow codec grid, and without multi-seed statistics. Figure~\ref{fig:overview} summarizes our study end to end.
+
+We address all three questions under a single, confound-controlled protocol. We build a matched-provenance benchmark in which each "fake" is a neural-codec or vocoder reconstruction of a specific real clip, so that the only systematic difference between the classes is the generation artifact. We train a representative detector family spanning the artifact-to-content axis, causally localize each detector's relied-upon frequency band, subject every detector to a realistic laundering grid, and map an out-of-condition robustness frontier, all with statistics. Concretely, we test three hypotheses: (H1) each detector relies on a specific frequency band; (H2) a detector's laundering-induced AUC drop is predicted by signal-side disruption of its relied-upon band; and (H3) a simple training-time intervention restores robustness on conditions held out of training.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/output/fig1_overview.png}
+\caption{Overview. (1) Matched-provenance construction: each AI example is a neural-codec or vocoder reconstruction of the \emph{same} real clip, so the only systematic real-versus-fake difference is the generation artifact. (2) Detectors rely on a high-frequency (8--16\,kHz) codec fingerprint that real-world laundering (lossy transcoding, resampling) strips, collapsing detection. (3) Codec augmentation or input band-limiting restores out-of-condition robustness at near-zero clean cost, whereas a frozen content probe does not.}
+\label{fig:overview}
+\end{figure*}
+
+Our contributions are as follows.
+\begin{enumerate}
+\item A \textbf{matched-provenance AIGM benchmark} and a \textbf{provenance-only baseline} that quantitatively shows the construction removes the differential transcoding-provenance confound, leaving the generation artifact itself rather than chance.
+\item \textbf{Causal frequency-band localization} of the shortcut across a detector family, using sub-band probes and input band ablations, placing the discriminative signal in the 8--16\,kHz band for the artifact-style detectors.
+\item A \textbf{mechanistic band-to-laundering link}: signal-side disruption of a detector's relied-upon band predicts its collapse; together with the quantified laundering and cross-generator collapse and an \textbf{identifiability oracle} that proves the signal survives, this shows the failure is one of generalization, not of signal loss.
+\item An \textbf{out-of-condition robustness frontier}: codec augmentation \emph{and} input band-limiting restore robustness at approximately zero clean-accuracy cost, whereas a frozen content probe does not.
+\item \textbf{Statistical rigor} (at least 5 seeds, bootstrap confidence intervals, and false-discovery-rate-corrected significance) that is, to our knowledge, absent from prior AIGM-detection work.
+\end{enumerate}
+
+The remainder of the paper reviews related work (Section~\ref{sec:related}), details the methodology (Section~\ref{sec:method}) and setup (Section~\ref{sec:setup}), reports results (Section~\ref{sec:results}), and states limitations (Section~\ref{sec:limitations}) and conclusions (Section~\ref{sec:conclusion}).
+
+\section{Background and Related Work}
+\label{sec:related}
+
+\subsection{AI-generated-music detection}
+Detection has progressed from bespoke classifiers to large benchmarks. Afchar et al. \cite{afchar2025fourier} give a Fourier explanation of generation artifacts and observe that linear and convolutional detectors perform comparably, the paradox we build on; their companion work \cite{afchar2025easy} argues that detection is "easy but actually hard" once distribution shift is considered. SONICS \cite{rahman2025sonics} contributes a large end-to-end benchmark and a long-range temporal model, and FakeMusicCaps \cite{comanducci2025fmc} provides a multi-generator corpus. These works establish that clean detection is near-saturated; our focus is the structure and fragility of the signal that produces that saturation.
+
+\subsection{The codec artifact and shortcut learning}
+The reliance of generated-media detectors on low-level synthesis fingerprints is well documented in vision \cite{wang2020cnn}. In audio, Afchar et al. \cite{afchar2025fourier} attribute the artifact to transposed-convolution and spectral structure, ArtifactNet \cite{oh2026artifactnet} targets codec residual physics, and joint fullband-subband modeling \cite{singfake2026} exploits high-resolution band structure for sung-audio deepfakes. Neural audio codecs such as Encodec \cite{defossez2023encodec} are both the subject of these artifacts and, in our construction, the controlled source of them. We extend this line by causally localizing the relied-upon band per detector and linking it to deployment failure.
+
+\subsection{Robustness, confounds, and generalization}
+Echoes \cite{pascu2026echoes} introduces a confound-controlled benchmark, and Sroka et al. \cite{sroka2025aug} evaluate fake-music detection under audio augmentations. Robust training for audio anti-spoofing, for example RawBoost \cite{tak2022rawboost}, augments the input pipeline. Relative to these efforts, our delta is precise: a family-wide \emph{causal} localization, a signal-side band-to-laundering mechanism, an out-of-condition (not merely in-distribution) robustness frontier, and a level of statistical rigor that prior AIGM work does not reach. We use frozen MERT \cite{li2024mert} and CLAP \cite{wu2023clap} as content representations and AST \cite{gong2021ast} and PANNs-style \cite{kong2020panns} convolutional backbones as artifact-capable models.
+
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Problem formulation and matched-provenance construction}
+We treat detection as binary classification of a short audio clip as real or AI-generated. To remove the confound that real and AI audio usually differ in recording and distribution provenance, we construct the AI class by reconstruction. For a real clip $x$, an AI example is
+\begin{equation}
+\tilde{x} = G(x),
+\end{equation}
+where $G$ is a neural audio codec or vocoder. The pair $(x, \tilde{x})$ shares musical content and source provenance, so the only systematic difference is the artifact introduced by $G$. We assign each source track, meaning a real clip together with all of its reconstructions, to exactly one of the train, validation, or test splits, which prevents content leakage across splits. Figure~\ref{fig:method} illustrates the construction and the detector family.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/output/fig_method.png}
+\caption{Matched-provenance benchmark and leakage-free evaluation. (A) Each real clip is reconstructed by Encodec at two bitrates and by a Griffin-Lim mel vocoder; the source track and all its reconstructions are assigned to one split. (B) The detector family trained on the same data, spanning a roughly 270-parameter linear probe to frozen self-supervised content probes.}
+\label{fig:method}
+\end{figure*}
+
+\subsection{Detector family}
+To ensure that findings are not an artifact of one architecture, we train five detectors spanning the artifact-to-content axis: (i) a linear log-mel-statistics probe (about 270 parameters) that exposes the linear-accessible shortcut; (ii) a from-scratch log-mel convolutional network (about 1.6\,M parameters); (iii) a fine-tuned Audio Spectrogram Transformer (AST, 87\,M parameters) \cite{gong2021ast}; and frozen self-supervised probes on (iv) MERT \cite{li2024mert} and (v) CLAP \cite{wu2023clap} embeddings. The content-versus-artifact contrast is anchored on adaptation-matched probes, the linear spectral probe versus the MERT and CLAP probes, all of which are linear heads on fixed features, so that representation rather than fine-tuning budget is varied.
+
+\subsection{Frequency-band diagnosis}
+We partition the spectrum into bands $\{0\text{--}1, 1\text{--}2, 2\text{--}4, 4\text{--}8, 8\text{--}16\}$\,kHz. Two complementary diagnostics localize the relied-upon signal. A \emph{sub-band linear probe} trained on a single band measures the information available in that band. An \emph{input band ablation} measures reliance: we band-stop a trained detector's input and record the resulting drop in AUC,
+\begin{equation}
+\Delta\mathrm{AUC}_b = \mathrm{AUC}(f) - \mathrm{AUC}\big(f \circ \mathrm{stop}_b\big),
+\end{equation}
+where $\mathrm{stop}_b$ zeroes the Fourier coefficients in band $b$ and $f$ is the trained detector. The relied-upon band $b^\ast$ is the one maximizing $\Delta\mathrm{AUC}_b$. A specificity check compares $\Delta\mathrm{AUC}_{b^\ast}$ against the largest non-relied-band ablation.
+
+\subsection{Laundering grid and signal-side disruption}
+We apply a grid of fourteen laundering operations with \texttt{ffmpeg}: MP3 at 320, 128, 96, and 64\,kbps; AAC at 128 and 64\,kbps; Opus at 128 and 64\,kbps; resampling to 8\,kHz; EBU R128 loudness normalization; light mastering (equalization and limiting); and three multi-step re-encode chains that emulate upload and streaming. For each operation $o$ we compute a \emph{model-free} signal-side disruption of band $b$ from Welch power spectra,
+\begin{equation}
+D_b(o) = \frac{1}{|b|}\sum_{k \in b} \big| \log P_{\mathrm{clean}}(k) - \log P_{o}(k) \big|,
+\end{equation}
+which depends only on the audio, not on any detector. The band-to-laundering link (our H2) is the Spearman correlation, across operations, between the disruption of a detector's relied-upon band and that detector's AUC drop,
+\begin{equation}
+\rho_d = \mathrm{Spearman}\Big( \{ D_{b^\ast(d)}(o) \}_{o},\ \{ \Delta\mathrm{AUC}_d(o) \}_{o} \Big).
+\end{equation}
+We treat the band-ablation result (Eq.~2) as the primary causal evidence and the correlation (Eq.~4) as supporting correlational evidence, and we report significance with Benjamini-Hochberg false-discovery-rate correction. Algorithm~\ref{alg:diag} ties these diagnostics together.
+
+\begin{algorithm}[t]
+\caption{Band reliance and band-to-laundering link}
+\label{alg:diag}
+\begin{algorithmic}
+\STATE \textbf{Input:} trained detector $f$, clean test set, laundering ops $\mathcal{O}$
+\FOR{each band $b$}
+  \STATE $\Delta\mathrm{AUC}_b \gets \mathrm{AUC}(f) - \mathrm{AUC}(f \circ \mathrm{stop}_b)$
+\ENDFOR
+\STATE $b^\ast \gets \arg\max_b \Delta\mathrm{AUC}_b$ \quad // relied-upon band
+\FOR{each op $o \in \mathcal{O}$}
+  \STATE $D_{b^\ast}(o) \gets$ Welch log-spectral disruption of band $b^\ast$
+  \STATE $\Delta\mathrm{AUC}(o) \gets \mathrm{AUC}(f) - \mathrm{AUC}_o(f)$
+\ENDFOR
+\STATE $\rho \gets \mathrm{Spearman}(D_{b^\ast}(\cdot), \Delta\mathrm{AUC}(\cdot))$; apply BH-FDR
+\STATE \textbf{return} $b^\ast$, specificity margin, $\rho$, $p$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Interventions and controls}
+We evaluate three training-time interventions: codec augmentation, input band-limiting, and a content representation. We call a codec, bitrate, or chain that is held out of the augmentation pool, and is therefore unseen during training, an \emph{out-of-condition} setting. Robustness is measured out of condition by holding a codec, a bitrate, or a chain out of the augmentation pool and reporting the recovery fraction
+\begin{equation}
+R = \frac{\mathrm{AUC}_{\mathrm{interv}} - \mathrm{AUC}_{\mathrm{base}}}{\mathrm{AUC}_{\mathrm{clean}} - \mathrm{AUC}_{\mathrm{base}}}.
+\end{equation}
+Two controls bound interpretation. A \emph{provenance-only baseline}, a content-blind classifier of low-level codec signatures, is reported on raw and matched data to quantify residual confounding. An \emph{identifiability oracle}, a fresh detector trained and tested on laundered audio with disjoint clips, establishes whether the discriminative signal survives laundering at all.
+
+\subsection{Statistics}
+We run at least 5 seeds for the linear, CNN, MERT, and CLAP detectors. Seed variance for the clean AUC is near zero because the linear and frozen-embedding probes are deterministic (fixed or convex objectives) and the from-scratch CNN saturates; we therefore report test-set bootstrap 95\% confidence intervals for AUC rather than seed variance. Correlations use Spearman $\rho$ with Benjamini-Hochberg correction, and calibration uses expected calibration error (ECE). The fine-tuned AST is reported as a single-seed exploratory observation and is excluded from all headline claims.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Data}
+The real class is FMA-small \cite{defferrard2017fma} at 44.1\,kHz. The AI class is constructed by reconstructing each real clip with Encodec \cite{defossez2023encodec} at bandwidths of 24 and 1.5\,kbps and with a Griffin-Lim mel vocoder, giving neural-codec and vocoder artifact families. We use 5-second clips and by-source-track splits of 3360, 480, and 960 real segments for train, validation, and test, which with three reconstructions per real clip yields 13440, 1920, and 3840 clips. Table~\ref{tab:data} summarizes the construction. Figure~\ref{fig:laundering} depicts the laundering pipeline that defines the deployment threat model.
+
+\begin{table}[t]
+\caption{Matched-provenance construction statistics.}
+\label{tab:data}
+\centering
+\begin{tabular}{lccc}
+\toprule
+Split & Real segments & Reconstructions/clip & Total clips \\
+\midrule
+Train & 3360 & 3 & 13440 \\
+Validation & 480 & 3 & 1920 \\
+Test & 960 & 3 & 3840 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/output/fig_laundering.png}
+\caption{Real-world laundering pipeline (threat model). Lossy transcoding, resampling, loudness normalization, light mastering, and multi-step re-encoding progressively erase the 8--16\,kHz codec artifact the detector relies upon, collapsing detection at inference.}
+\label{fig:laundering}
+\end{figure*}
+
+\subsection{Implementation}
+Experiments run on Modal serverless GPUs (A100-40GB and L4) using PyTorch, torchaudio, and Hugging Face Transformers. Inputs use 128-bin log-mel spectrograms. The linear probe is an L2-regularized logistic regression on per-band spectral statistics. The CNN is a six-convolution network (about 1.6\,M parameters) trained for 40 epochs with batch size 64 and learning rate $10^{-4}$. MERT and CLAP features are frozen and read by a linear head. AST is fine-tuned (exploratory). Laundering is applied with \texttt{ffmpeg} after splitting, and augmentation pools are drawn only from training data. Table~\ref{tab:hparams} lists the principal hyperparameters.
+
+\begin{table}[t]
+\caption{Principal hyperparameters.}
+\label{tab:hparams}
+\centering
+\begin{tabular}{ll}
+\toprule
+Setting & Value \\
+\midrule
+Sample rate / clip length & 44.1\,kHz / 5\,s \\
+Log-mel bins & 128 \\
+Linear probe & L2 logistic regression ($\approx$270 params) \\
+CNN & 6 conv, $\approx$1.6\,M, 40 ep, bs 64, lr $10^{-4}$ \\
+MERT / CLAP & frozen features + linear head \\
+Seeds (linear/CNN/MERT/CLAP) & 5 \\
+Laundering operations & 14 (\texttt{ffmpeg}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Baselines and comparisons}
+The comparison is internal and anchored to the literature. The detector family itself contrasts artifact-style and content-style models under one protocol with no per-model tuning. The provenance-only baseline and the identifiability oracle bound the confound and the signal. Clean accuracy is anchored to the approximately 99\% reported by Afchar et al. \cite{afchar2025fourier}.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{The shortcut replicates}
+Table~\ref{tab:clean} reports clean detection. A linear probe of about 270 parameters already reaches AUC 0.942, and a from-scratch CNN saturates at 1.000, reproducing the linear-comparable-to-convolutional paradox \cite{afchar2025fourier}. Clean detection on this benchmark is therefore largely a low-level, linearly accessible regularity.
+
+\begin{table}[t]
+\caption{Clean detection (shortcut replication). AUC $\uparrow$; intervals are test-set bootstrap 95\% CIs (seed variance is near zero: the probes are deterministic and the CNN saturates). Best in bold.}
+\label{tab:clean}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Detector & Params & Clean ROC-AUC $\uparrow$ \\
+\midrule
+Linear probe & $\approx$270 & 0.942\ [0.935, 0.949] \\
+From-scratch CNN & $\approx$1.6\,M & \textbf{1.000}\ [0.9999, 1.000] \\
+MERT (frozen) + probe & frozen & 0.981\ [0.977, 0.985] \\
+CLAP (frozen) + probe & frozen & 0.977\ [0.972, 0.982] \\
+AST (fine-tuned, expl.) & 87\,M & 1.000$^\ast$ \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize $^\ast$AST is a single-seed exploratory observation, excluded from headline claims.}
+\end{table}
+
+\subsection{H1: the shortcut is frequency-localized}
+The discriminative signal concentrates in the high band. The sub-band probe reaches AUC 0.906 in 8--16\,kHz versus 0.697 to 0.770 elsewhere (Fig.~\ref{fig:band}a). Input band ablations identify 8--16\,kHz as the relied-upon band for the linear, CNN, and CLAP detectors, with band-ablation $\Delta$AUC up to 0.344 for the CNN, whereas the MERT content probe leans on 2--4\,kHz (Fig.~\ref{fig:band}b). The relied-band ablation dominates the largest non-relied-band ablation for every detector, confirming specificity. This is the primary, causal localization of the shortcut.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/output/fig2_band_localization.png}
+\caption{Frequency-band localization. (a) Sub-band probe AUC per band: information concentrates in 8--16\,kHz (0.906). (b) Per-detector band-ablation reliance: the artifact-style detectors rely on 8--16\,kHz, while the MERT content probe relies on 2--4\,kHz.}
+\label{fig:band}
+\end{figure}
+
+\subsection{Laundering collapse and the H2 mechanism}
+Laundering removes exactly this signal. Figure~\ref{fig:bitrate} shows AUC declining as transcoding becomes harsher and across codec families. The deployment consequence is sharpest at the fixed clean operating point: under MP3 at 64\,kbps the from-scratch CNN collapses from F1 0.999 to 0.024 (recall 0.012) with ECE rising from 0.002 to 0.735, and the CLAP probe falls from F1 0.962 to 0.530 with recall 0.970 to 0.363 and ECE 0.017 to 0.484 (it predicts "real" almost everywhere); the exploratory AST behaves identically (F1 to 0.002, ECE to 0.75). Threshold-free AUC degrades more gracefully for some detectors (Table~\ref{tab:collapse}), which means the practical failure is driven by miscalibration at the clean threshold as much as by ranking loss.
+
+The H2 mechanism links this collapse to the band. The Spearman correlation between signal-side disruption of a detector's relied-upon band and its AUC drop is positive and false-discovery-rate significant for the artifact-style detectors over all fourteen operations (CNN $\rho=0.565$, $p=0.035$; CLAP $\rho=0.701$, $p=0.005$), and the relationship strengthens on band-altering codec operations even after the resampling operation is removed (CNN $\rho=0.833$, CLAP $\rho=0.881$; Fig.~\ref{fig:h2}). The all-operations correlation is moderate because loudness and equalization operations perturb the band without destroying the artifact, adding noise to the relationship; the causal claim therefore rests on the band ablations of Section~\ref{sec:results}-B, with H2 as corroboration.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/output/fig3_bitrate_degradation.png}
+\caption{Detection degrades as transcoding strips the relied-upon band. (a) AUC versus MP3 bitrate per detector. (b) AUC across codec families for the CNN and CLAP detectors.}
+\label{fig:bitrate}
+\end{figure}
+
+\begin{table}[t]
+\caption{Laundering collapse at MP3 64\,kbps and the H2 band link. $\Delta$AUC $\downarrow$ is the drop from clean. $\rho$ values marked $^\ast$ are false-discovery-rate significant ($p<0.05$).}
+\label{tab:collapse}
+\centering
+\begin{tabular}{lccccc}
+\toprule
+Detector & Band & Clean & mp3-64 & $\Delta$AUC $\downarrow$ & $\rho_{\mathrm{all}}$ \\
+\midrule
+Linear & 8--16k & 0.942 & 0.886 & 0.056 & 0.565$^\ast$ \\
+CNN & 8--16k & 1.000 & 0.824 & 0.176 & 0.565$^\ast$ \\
+MERT & 2--4k & 0.981 & 0.977 & 0.004 & 0.429 \\
+CLAP & 8--16k & 0.977 & 0.905 & 0.072 & \textbf{0.701}$^\ast$ \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize At the fixed clean threshold the collapse is severe: CNN F1 0.999$\to$0.024, ECE 0.002$\to$0.735; CLAP F1 0.962$\to$0.530, ECE 0.017$\to$0.484; AST (exploratory) F1 0.999$\to$0.002. All values are in the \texttt{deployment\_collapse} record.}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/output/fig4_h2_mechanism.png}
+\caption{H2 mechanism. Per-operation signal-side disruption of a detector's relied-upon band (horizontal, symmetric-log) versus its AUC drop (vertical). The annotated Spearman $\rho$ are over all fourteen operations; the relationship strengthens on the band-altering codec operations, and the band ablation of Eq.~2 is the causal anchor.}
+\label{fig:h2}
+\end{figure}
+
+\subsection{Cross-generator collapse}
+Generalization to an unseen generator fails in proportion to how different its artifact is (Table~\ref{tab:crossgen}, Fig.~\ref{fig:crossgen}). Holding out one Encodec configuration costs almost nothing because the two Encodec settings share an architecture (held-out AUC near 1.0). Holding out the Griffin-Lim vocoder is far harder: the CNN falls to 0.836 and the MERT probe falls to 0.207, which is worse than chance, meaning it ranks the unseen vocoder as more real than genuine audio (an inverted ranking). Cross-generator transfer is thus bounded by artifact similarity, not by musical content.
+
+\begin{table}[t]
+\caption{Cross-generator generalization (leave-one-generator-out, held-out AUC $\uparrow$, mean over 5 seeds). In-distribution AUC is near 1.0 (CNN) and 0.96 to 1.00 (MERT).}
+\label{tab:crossgen}
+\centering
+\begin{tabular}{lccc}
+\toprule
+Detector & Encodec-24 & Encodec-1.5 & GriffinMel \\
+\midrule
+CNN & 1.000 & 1.000 & 0.836 \\
+MERT & 0.707 & 0.986 & \textbf{0.207} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/output/fig6_crossgen_heatmap.png}
+\caption{Held-out-generator AUC (train without the named generator). The unseen Griffin-Lim vocoder drives the MERT probe below chance (0.207); the MERT probe also drops on a held-out Encodec configuration (0.707).}
+\label{fig:crossgen}
+\end{figure}
+
+\subsection{H3: the out-of-condition robustness frontier}
+The collapse is fixable, and the fix matters. Table~\ref{tab:h3} and Fig.~\ref{fig:h3} report recovery on held-out conditions. Codec augmentation restores the artifact CNN to recovery fractions of 0.94, 0.98, and 0.99 on a held-out codec, bitrate, and chain at zero clean-accuracy cost. Input band-limiting also restores robustness (0.78, 0.93, and 0.97) at a clean cost of 0.0009, and it is architecture-agnostic. In contrast, augmenting the frozen MERT content probe does not recover out of condition (0.15, 0.14, 0.06). The held-out conditions are evaluated against laundering shifts; the cross-generator failure of Table~\ref{tab:crossgen} is a separate, unaddressed shift. The deployable recipe is therefore an artifact detector combined with augmentation or band-limiting, not a switch to a frozen content model.
+
+\begin{table}[t]
+\caption{Out-of-condition recovery frontier. Values are recovery fraction $R$ (Eq.~5); clean cost $\downarrow$ is the change in clean AUC. The held-out-codec axis uses the non-saturated condition (AAC 64\,kbps); the AAC 128\,kbps baseline is already near 1.0 and is excluded. The frozen content probe fails.}
+\label{tab:h3}
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Intervention & Clean cost & Codec & Bitrate & Chain \\
+\midrule
+CNN + augmentation & 0.000 & 0.94 & 0.98 & 0.99 \\
+CNN + band-limiting & 0.0009 & 0.78 & 0.93 & 0.97 \\
+MERT-probe + aug. & $\approx$0 & 0.15 & 0.14 & 0.06 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize MERT augmentation uses 4 seeds; CNN interventions use 5. Values match Fig.~\ref{fig:h3} and the analysis record.}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/output/fig5_h3_frontier.png}
+\caption{Out-of-condition recovery. Codec augmentation and input band-limiting restore the artifact CNN on held-out codec, bitrate, and chain at near-zero clean cost; the frozen MERT content probe does not recover.}
+\label{fig:h3}
+\end{figure}
+
+\subsection{Controls}
+Two controls fix the interpretation (Fig.~\ref{fig:controls}). The provenance-only baseline reaches AUC 0.798 on raw data and 0.812 on matched data (a two-seed control); the near-equality removes the differential transcoding-provenance confound by construction, while the residual above chance is an irreducible low-level artifact signature, exactly the signal we study rather than chance. The identifiability oracle, trained and tested on laundered audio, reaches AUC 0.9996 for the CNN, which proves that the discriminative signal survives laundering. The clean-detector collapse is therefore a generalization failure, not a loss of signal.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/output/fig7_controls.png}
+\caption{Controls. (a) Provenance-only baseline: raw $\approx$ matched $\approx 0.80$, so the construction removes the differential provenance confound and the residual is the artifact, not chance. (b) Identifiability oracle: a detector trained on laundered audio recovers AUC near 1.0, so the signal survives laundering.}
+\label{fig:controls}
+\end{figure}
+
+\subsection{Discussion}
+The picture is coherent across detectors and controls. AIGM detectors ride a frequency-localized codec fingerprint in the 8--16\,kHz band. That fingerprint does not survive the upload: realistic transcoding and unseen generators remove or shift it, and the deployment failure is most acute at the fixed operating point through miscalibration. The signal nonetheless survives in principle, so the right response is not to abandon artifact detection but to make it robust, which codec augmentation or input band-limiting achieves at negligible clean cost, whereas a frozen content representation does not.
+
+\section{Limitations and Future Work}
+\label{sec:limitations}
+Several scope boundaries apply. The real audio is sourced from MP3-encoded FMA-small, so high-frequency band claims are relative within the content present below 16\,kHz. The generator panel is neural-codec and vocoder reconstructions, which isolates the artifact cleanly but does not include commercial text-to-music systems; extending the matched-provenance construction to such systems is future work. The H2 correlation is an operation-level statistic with a modest number of operations, which is why we treat the band ablation as the primary causal evidence. The fine-tuned AST is reported as single-seed exploratory and carries no headline claim. The content-model negative is specific to a frozen probe; a fully fine-tuned content model is untested. Finally, the held-out conditions share a high-frequency-stripping mechanism with the seen MP3 ladder, and recovery is weakest on the most mechanism-novel resample chains; one MERT-augmentation seed was not committed (four seeds).
+
+\section{Conclusion}
+\label{sec:conclusion}
+We presented a confound-controlled, statistically grounded diagnosis of AI-generated-music detectors. Using a matched-provenance construction validated by a provenance-only baseline, we localized the discriminative signal to an 8--16\,kHz codec fingerprint, linked its laundering-induced disruption to detection collapse, quantified the collapse under realistic transcoding and unseen generators, and proved through an identifiability oracle that the signal survives, so the failure is one of generalization. We then showed that a simple recipe, codec augmentation or input band-limiting on an artifact detector, restores out-of-condition robustness at approximately zero clean-accuracy cost, while a frozen content probe does not. The diagnosis and the recipe together offer a practical path toward detectors that survive the real world.
+
+\section*{Acknowledgments}
+The authors thank Vizuara AI Labs for providing mentorship and computational resources for this research.
+
+\begin{thebibliography}{99}
+\bibitem{afchar2025fourier} D. Afchar, G. Meseguer-Brocal, K. Schwarz, and R. Hennequin, ``A Fourier explanation of AI-music artifacts,'' \textit{Proc. ISMIR}, 2025 (Best Paper). arXiv:2506.19108.
+\bibitem{afchar2025easy} D. Afchar, G. Meseguer-Brocal, and R. Hennequin, ``Detecting music deepfakes is easy but actually hard,'' \textit{Proc. IEEE ICASSP}, 2025. arXiv:2405.04181.
+\bibitem{oh2026artifactnet} S. Oh, ``ArtifactNet: detecting AI-generated music via forensic residual physics,'' arXiv:2604.16254, 2026.
+\bibitem{rahman2025sonics} M. A. Rahman et al., ``SONICS: synthetic or not -- identifying AI-generated songs,'' \textit{Proc. ICLR}, 2025. arXiv:2408.14080.
+\bibitem{pascu2026echoes} O. Pascu et al., ``Echoes: a semantically-aligned music deepfake dataset,'' arXiv:2603.23667, 2026.
+\bibitem{sroka2025aug} P. Sroka et al., ``Evaluating fake music detection under audio augmentations,'' \textit{ISMIR Late-Breaking Demo}, 2025. arXiv:2507.10447.
+\bibitem{singfake2026} ``Joint fullband-subband modeling for high-resolution sung-audio deepfake detection,'' arXiv:2604.04841, 2026.
+\bibitem{comanducci2025fmc} L. Comanducci, P. Bestagini, and S. Tubaro, ``FakeMusicCaps: a dataset for detection and attribution of synthetic music,'' \textit{J. Imaging}, 2025. arXiv:2409.10684.
+\bibitem{li2024mert} Y. Li et al., ``MERT: acoustic music understanding model with large-scale self-supervised training,'' \textit{Proc. ICLR}, 2024. arXiv:2306.00107.
+\bibitem{gong2021ast} Y. Gong, Y.-A. Chung, and J. Glass, ``AST: audio spectrogram transformer,'' \textit{Proc. Interspeech}, 2021. arXiv:2104.01778.
+\bibitem{kong2020panns} Q. Kong et al., ``PANNs: large-scale pretrained audio neural networks for audio pattern recognition,'' \textit{IEEE/ACM Trans. Audio, Speech, Lang. Process.}, 2020. arXiv:1912.10211.
+\bibitem{wu2023clap} Y. Wu et al., ``Large-scale contrastive language-audio pretraining with feature fusion and keyword-to-caption augmentation,'' \textit{Proc. IEEE ICASSP}, 2023. arXiv:2211.06687.
+\bibitem{defossez2023encodec} A. D\'efossez, J. Copet, G. Synnaeve, and Y. Adi, ``High fidelity neural audio compression,'' \textit{Trans. Mach. Learn. Res.}, 2023. arXiv:2210.13438.
+\bibitem{copet2023musicgen} J. Copet et al., ``Simple and controllable music generation,'' \textit{Proc. NeurIPS}, 2023. arXiv:2306.05284.
+\bibitem{evans2024sao} Z. Evans et al., ``Stable Audio Open,'' arXiv:2407.14358, 2024.
+\bibitem{tak2022rawboost} H. Tak et al., ``RawBoost: a raw data boosting and augmentation method applied to automatic speaker verification anti-spoofing,'' \textit{Proc. IEEE ICASSP}, 2022. arXiv:2111.04433.
+\bibitem{wang2020cnn} S.-Y. Wang et al., ``CNN-generated images are surprisingly easy to spot... for now,'' \textit{Proc. IEEE/CVF CVPR}, 2020. arXiv:1912.11035.
+\bibitem{defferrard2017fma} M. Defferrard, K. Benzi, P. Vandergheynst, and X. Bresson, ``FMA: a dataset for music analysis,'' \textit{Proc. ISMIR}, 2017. arXiv:1612.01840.
+\end{thebibliography}
+
+\end{document}

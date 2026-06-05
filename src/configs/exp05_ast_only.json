@@ -1,0 +1,75 @@
+{
+  "action": "batch",
+  "cells": [
+    {
+      "action": "train",
+      "exp_id": "ast_clean_clean_s0",
+      "detector": "ast",
+      "train_condition": "clean",
+      "band_analysis": true,
+      "epochs": 3,
+      "seed": 0,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ]
+    },
+    {
+      "action": "train",
+      "exp_id": "ast_clean_clean_s1",
+      "detector": "ast",
+      "train_condition": "clean",
+      "band_analysis": true,
+      "epochs": 3,
+      "seed": 1,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ]
+    },
+    {
+      "action": "train",
+      "exp_id": "ast_clean_clean_s2",
+      "detector": "ast",
+      "train_condition": "clean",
+      "band_analysis": true,
+      "epochs": 3,
+      "seed": 2,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ]
+    },
+    {
+      "action": "train",
+      "exp_id": "ast_clean_clean_s3",
+      "detector": "ast",
+      "train_condition": "clean",
+      "band_analysis": true,
+      "epochs": 3,
+      "seed": 3,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ]
+    },
+    {
+      "action": "train",
+      "exp_id": "ast_clean_clean_s4",
+      "detector": "ast",
+      "train_condition": "clean",
+      "band_analysis": true,
+      "epochs": 3,
+      "seed": 4,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ]
+    }
+  ]
+}

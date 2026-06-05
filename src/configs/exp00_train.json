@@ -1,0 +1,13 @@
+{
+  "action": "train",
+  "exp_id": "exp00_smoke",
+  "detector": "linear",
+  "train_condition": "clean",
+  "smoke": true,
+  "band_analysis": true,
+  "eval_conditions": [
+    "clean",
+    "mp3_64",
+    "opus_64"
+  ]
+}

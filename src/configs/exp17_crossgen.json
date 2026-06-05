@@ -1,0 +1,425 @@
+{
+  "action": "batch",
+  "cells": [
+    {
+      "action": "train",
+      "exp_id": "cnn_LOGO_encodec24_s0",
+      "detector": "cnn",
+      "train_condition": "clean",
+      "seed": 0,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "encodec24"
+    },
+    {
+      "action": "train",
+      "exp_id": "cnn_LOGO_encodec24_s1",
+      "detector": "cnn",
+      "train_condition": "clean",
+      "seed": 1,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "encodec24"
+    },
+    {
+      "action": "train",
+      "exp_id": "cnn_LOGO_encodec24_s2",
+      "detector": "cnn",
+      "train_condition": "clean",
+      "seed": 2,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "encodec24"
+    },
+    {
+      "action": "train",
+      "exp_id": "cnn_LOGO_encodec24_s3",
+      "detector": "cnn",
+      "train_condition": "clean",
+      "seed": 3,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "encodec24"
+    },
+    {
+      "action": "train",
+      "exp_id": "cnn_LOGO_encodec24_s4",
+      "detector": "cnn",
+      "train_condition": "clean",
+      "seed": 4,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "encodec24"
+    },
+    {
+      "action": "train",
+      "exp_id": "mert_LOGO_encodec24_s0",
+      "detector": "mert",
+      "train_condition": "clean",
+      "seed": 0,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "encodec24"
+    },
+    {
+      "action": "train",
+      "exp_id": "mert_LOGO_encodec24_s1",
+      "detector": "mert",
+      "train_condition": "clean",
+      "seed": 1,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "encodec24"
+    },
+    {
+      "action": "train",
+      "exp_id": "mert_LOGO_encodec24_s2",
+      "detector": "mert",
+      "train_condition": "clean",
+      "seed": 2,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "encodec24"
+    },
+    {
+      "action": "train",
+      "exp_id": "mert_LOGO_encodec24_s3",
+      "detector": "mert",
+      "train_condition": "clean",
+      "seed": 3,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "encodec24"
+    },
+    {
+      "action": "train",
+      "exp_id": "mert_LOGO_encodec24_s4",
+      "detector": "mert",
+      "train_condition": "clean",
+      "seed": 4,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "encodec24"
+    },
+    {
+      "action": "train",
+      "exp_id": "cnn_LOGO_encodec15_s0",
+      "detector": "cnn",
+      "train_condition": "clean",
+      "seed": 0,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "encodec15"
+    },
+    {
+      "action": "train",
+      "exp_id": "cnn_LOGO_encodec15_s1",
+      "detector": "cnn",
+      "train_condition": "clean",
+      "seed": 1,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "encodec15"
+    },
+    {
+      "action": "train",
+      "exp_id": "cnn_LOGO_encodec15_s2",
+      "detector": "cnn",
+      "train_condition": "clean",
+      "seed": 2,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "encodec15"
+    },
+    {
+      "action": "train",
+      "exp_id": "cnn_LOGO_encodec15_s3",
+      "detector": "cnn",
+      "train_condition": "clean",
+      "seed": 3,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "encodec15"
+    },
+    {
+      "action": "train",
+      "exp_id": "cnn_LOGO_encodec15_s4",
+      "detector": "cnn",
+      "train_condition": "clean",
+      "seed": 4,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "encodec15"
+    },
+    {
+      "action": "train",
+      "exp_id": "mert_LOGO_encodec15_s0",
+      "detector": "mert",
+      "train_condition": "clean",
+      "seed": 0,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "encodec15"
+    },
+    {
+      "action": "train",
+      "exp_id": "mert_LOGO_encodec15_s1",
+      "detector": "mert",
+      "train_condition": "clean",
+      "seed": 1,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "encodec15"
+    },
+    {
+      "action": "train",
+      "exp_id": "mert_LOGO_encodec15_s2",
+      "detector": "mert",
+      "train_condition": "clean",
+      "seed": 2,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "encodec15"
+    },
+    {
+      "action": "train",
+      "exp_id": "mert_LOGO_encodec15_s3",
+      "detector": "mert",
+      "train_condition": "clean",
+      "seed": 3,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "encodec15"
+    },
+    {
+      "action": "train",
+      "exp_id": "mert_LOGO_encodec15_s4",
+      "detector": "mert",
+      "train_condition": "clean",
+      "seed": 4,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "encodec15"
+    },
+    {
+      "action": "train",
+      "exp_id": "cnn_LOGO_griffinmel_s0",
+      "detector": "cnn",
+      "train_condition": "clean",
+      "seed": 0,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "griffinmel"
+    },
+    {
+      "action": "train",
+      "exp_id": "cnn_LOGO_griffinmel_s1",
+      "detector": "cnn",
+      "train_condition": "clean",
+      "seed": 1,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "griffinmel"
+    },
+    {
+      "action": "train",
+      "exp_id": "cnn_LOGO_griffinmel_s2",
+      "detector": "cnn",
+      "train_condition": "clean",
+      "seed": 2,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "griffinmel"
+    },
+    {
+      "action": "train",
+      "exp_id": "cnn_LOGO_griffinmel_s3",
+      "detector": "cnn",
+      "train_condition": "clean",
+      "seed": 3,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "griffinmel"
+    },
+    {
+      "action": "train",
+      "exp_id": "cnn_LOGO_griffinmel_s4",
+      "detector": "cnn",
+      "train_condition": "clean",
+      "seed": 4,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "griffinmel"
+    },
+    {
+      "action": "train",
+      "exp_id": "mert_LOGO_griffinmel_s0",
+      "detector": "mert",
+      "train_condition": "clean",
+      "seed": 0,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "griffinmel"
+    },
+    {
+      "action": "train",
+      "exp_id": "mert_LOGO_griffinmel_s1",
+      "detector": "mert",
+      "train_condition": "clean",
+      "seed": 1,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "griffinmel"
+    },
+    {
+      "action": "train",
+      "exp_id": "mert_LOGO_griffinmel_s2",
+      "detector": "mert",
+      "train_condition": "clean",
+      "seed": 2,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "griffinmel"
+    },
+    {
+      "action": "train",
+      "exp_id": "mert_LOGO_griffinmel_s3",
+      "detector": "mert",
+      "train_condition": "clean",
+      "seed": 3,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "griffinmel"
+    },
+    {
+      "action": "train",
+      "exp_id": "mert_LOGO_griffinmel_s4",
+      "detector": "mert",
+      "train_condition": "clean",
+      "seed": 4,
+      "generators": [
+        "encodec24",
+        "encodec15",
+        "griffinmel"
+      ],
+      "band_analysis": false,
+      "heldout_generator": "griffinmel"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+Frequency-Localized Shortcut in AI-Music Detectors: Construction, Collapse, Recovery
+IMPORTANT: Pure white background (#FFFFFF). No gray tint, no gradient. Clean academic illustration.
+
+== CONTEXT ==
+A three-panel horizontal flow showing (1) how the matched-provenance benchmark is built, (2) why detectors collapse under real-world laundering, and (3) the recipe that restores robustness. Audience: ML/audio researchers.
+
+== LAYOUT ==
+Left-to-right, three labeled panels separated by thin vertical dividers. Panel titles in bold at top of each panel.
+
+== COMPONENTS ==
+Panel A — "1. Matched-provenance data":
+1. Rounded rectangle / pale blue (#CFE2F3) / label "Real music clip x (FMA, 44.1 kHz)" / top-left.
+2. Three small rounded rectangles stacked / pale green (#D9EAD3) / labels "Encodec-24k", "Encodec-1.5k", "GriffinMel" / right of component 1, each fed by an arrow from x.
+3. Caption under the stack / small gray text / "fake = reconstruction of the SAME clip -> only the codec artifact differs (confound removed)".
+
+Panel B — "2. Shortcut -> laundering collapse":
+4. Spectrogram icon (rectangle with horizontal frequency bands) / pale yellow (#FFF2CC) / label "log-mel" / with the TOP band highlighted in red and tagged "[8-16 kHz] artifact".
+5. Rounded rectangle / pale purple (#D9D2E9) / label "Detector relies on [8-16 kHz]  (clean AUC approx 1.0)" / right of 4.
+6. Rounded rectangle / pale orange (#FCE5CD) / label "Laundering: MP3 / AAC / resample (upload + streaming)" / below, feeding an arrow that strikes through the red band of component 4.
+7. Rounded rectangle / pale red (#F4CCCC) / label "Collapse: F1 1.0 -> 0.002; unseen generator AUC 0.21" / right of 5.
+
+Panel C — "3. Robust recipe":
+8. Rounded rectangle / pale green (#D9EAD3) / label "Train-time fix: codec augmentation OR input band-limiting" / left.
+9. Rounded rectangle / pale blue (#CFE2F3) / label "Out-of-condition recovery 0.93-0.99 at ~0 clean cost" / right of 8, with a green up-arrow.
+10. Small gray note under 9 / "frozen content probe does NOT recover".
+
+== CONNECTIONS ==
+Solid black arrows: x -> each generator (Panel A); detector -> collapse (Panel B); fix -> recovery (Panel C). A thick red arrow from "Laundering" (6) crossing out the red [8-16 kHz] band of the spectrogram (4). Thin gray dashed divider lines between the three panels.
+
+== STYLE ==
+Clean academic illustration, flat pastel fills, thin dark-gray borders, sans-serif labels, generous white space, pure white background. No 3D, no shadows, no photographic elements.

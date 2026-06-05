@@ -1,0 +1,35 @@
+Matched-Provenance Benchmark Construction and Leakage-Free Detector Evaluation
+IMPORTANT: Pure white background (#FFFFFF). No gray tint, no gradient. Clean academic illustration, flat pastel fills, thin dark-gray borders, sans-serif labels.
+
+== CONTEXT ==
+A methodology figure for an ML/audio paper. It shows how the benchmark removes the content confound by construction (real music vs. neural-codec reconstructions of the SAME clip), how the train/test split is built so no song appears on both sides, and the family of detectors trained on it. Audience: ML/audio researchers.
+
+== LAYOUT ==
+Two stacked horizontal rows on one canvas.
+Row 1 (top, ~upper 55%): "A. Matched-provenance construction + leakage-free split" — left-to-right flow.
+Row 2 (bottom, ~lower 40%): "B. Detector family (same data, many architectures)" — a left label feeding a horizontal row of detector boxes.
+A thin gray horizontal divider separates the two rows. Bold section titles at the top-left of each row.
+
+== COMPONENTS ==
+Row A:
+1. Rounded rectangle / pale blue (#CFE2F3) / label "Real music clip x  (FMA, 44.1 kHz)" / far left, vertically centered in row.
+2. Three small rounded rectangles stacked vertically / pale green (#D9EAD3) / labels (top to bottom) "Encodec-24 kbps", "Encodec-1.5 kbps", "GriffinMel vocoder" / to the right of component 1. Each is a reconstruction of x.
+3. A thin dashed rounded box (group outline, no fill) enclosing component 1 AND the three boxes of component 2 / dashed gray border / small tag at its top-left corner "one source track = real x + all its fakes".
+4. Rounded rectangle / pale purple (#D9D2E9) / label "Assigned as ONE unit to train OR test  ->  by-source-track split (no content leakage)" / to the right of the dashed group, with an arrow from the group to it.
+5. Small italic gray caption under components 1-2 / "fake = reconstruction of the SAME clip; only the codec artifact differs (content confound removed by construction)".
+
+Row B:
+6. Rounded rectangle / pale blue (#CFE2F3) / label "Matched real-vs-fake clips" / far left of row B (the shared training data), with arrows fanning out to each detector box.
+7. Five rounded rectangles in a horizontal row / pale orange (#FCE5CD) / labels:
+   - "Linear log-mel probe  (~270 params)"
+   - "Log-mel CNN  (~1.6 M, from scratch)"
+   - "AST  (87 M, fine-tuned)"
+   - "MERT  (frozen + linear probe)"
+   - "CLAP  (frozen + linear probe)"
+8. Small italic gray caption under the detector row / "all trained to separate real vs. reconstruction -> findings are not an artifact of one architecture".
+
+== CONNECTIONS ==
+Solid black arrows: from component 1 (real clip x) to each of the three reconstruction boxes in component 2; from the dashed source-track group (3) to the split box (4); from the shared-data box (6) to each of the five detector boxes (7). Thin gray dashed line as the divider between Row A and Row B. The dashed box (3) is a grouping outline, not an arrow.
+
+== STYLE ==
+Clean academic illustration, flat pastel fills, thin dark-gray (#444) borders, sans-serif labels, generous white space, pure white background. No 3D, no shadows, no photographic elements, no clip-art. Keep every label fully inside its box.
