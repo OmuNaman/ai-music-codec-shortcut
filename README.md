@@ -2,7 +2,7 @@
 
 AI-generated-music (AIGM) detectors report ~99% clean accuracy, yet a ~270-parameter linear probe nearly matches them, which means the task is largely solved by a low-level **shortcut** rather than by musical content. Using a **matched-provenance** construction (real music vs. neural-codec/vocoder reconstructions of the *same* clips, so the only systematic difference is the generation artifact), we causally localize that shortcut to the **8–16 kHz band**, show it **does not survive real-world laundering** (lossy transcoding, resampling, re-encoding) or unseen generators, prove the signal nonetheless survives (so the failure is one of *generalization*, not signal), and validate a deployable recipe that restores robustness at ~zero clean-accuracy cost. All claims use ≥5 seeds, bootstrap CIs, and FDR-corrected significance.
 
-📄 **Paper:** [paper/paper.pdf](paper/paper.pdf) · 🌐 **Project page:** _(added after deployment)_ · 💻 reproducible on [Modal](https://modal.com)
+📄 **Paper:** [paper/paper.pdf](paper/paper.pdf) · 🌐 **Project page:** https://omunaman.github.io/ai-music-codec-shortcut/ · 💻 reproducible on [Modal](https://modal.com)
 
 ## Summary
 - **Problem.** Are AIGM detectors detecting music, or a neural-codec fingerprint, and does it survive the upload/streaming pipeline?
