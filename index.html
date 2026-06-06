@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Which Band, and Does It Survive the Upload? Frequency-Localized Shortcuts in AI-Music Detectors</title>
+  <meta name="description" content="A confound-controlled diagnosis: AI-music detectors ride an 8-16 kHz codec shortcut that collapses under real-world laundering and unseen generators, and a recipe that restores robustness at near-zero clean cost." />
+  <meta property="og:title" content="Which Band, and Does It Survive the Upload?" />
+  <meta property="og:description" content="AI-music detectors ride an 8-16 kHz codec shortcut that does not survive the upload. A causal diagnosis and a laundering-robust recipe." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3, .serif { font-family: 'Newsreader', Georgia, serif; }
+    .wrap { max-width: 56rem; }
+    .wrap-wide { max-width: 68rem; }
+    pre { white-space: pre-wrap; word-break: break-word; }
+    html { scroll-behavior: smooth; }
+    .nav-link { transition: color .15s; }
+    .nav-link:hover { color: #0f172a; }
+    section { scroll-margin-top: 4.5rem; }
+  </style>
+</head>
+<body class="bg-white text-slate-800">
+
+  <!-- NAV -->
+  <nav class="sticky top-0 z-30 bg-white/85 backdrop-blur border-b border-slate-200">
+    <div class="mx-auto wrap-wide px-6 h-14 flex items-center justify-between">
+      <span class="font-semibold text-slate-900 text-sm">Codec Shortcut</span>
+      <div class="hidden md:flex gap-6 text-sm text-slate-500">
+        <a href="#nutshell" class="nav-link">Summary</a>
+        <a href="#why" class="nav-link">Motivation</a>
+        <a href="#approach" class="nav-link">Approach</a>
+        <a href="#results" class="nav-link">Results</a>
+        <a href="#takeaways" class="nav-link">Takeaways</a>
+        <a href="#bibtex" class="nav-link">BibTeX</a>
+      </div>
+      <a href="https://github.com/OmuNaman/ai-music-codec-shortcut" class="text-sm font-medium text-slate-700 hover:text-slate-900">Code</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="px-6 pt-16 pb-10 text-center">
+    <div class="mx-auto wrap">
+      <p class="text-slate-500 font-medium tracking-wide uppercase text-xs mb-4">AI-Generated Music Detection &middot; Diagnosis &amp; Robustness</p>
+      <h1 class="text-3xl md:text-5xl font-semibold leading-tight text-slate-900">Which Band, and Does It Survive the Upload?</h1>
+      <p class="mt-4 text-lg md:text-xl text-slate-600 serif">Frequency-Localized Shortcuts in AI-Generated-Music Detectors and a Laundering-Robust Recipe</p>
+      <p class="mt-6 text-[1.05rem] text-slate-700">
+        <a href="mailto:prit.kudale@gmail.com" class="underline decoration-slate-300 hover:text-slate-900">Prit Kudale</a><sup>1</sup>,
+        Naman Dwivedi<sup>2</sup>, Raj Dandekar<sup>2</sup>, Rajat Dandekar<sup>2</sup>, Sreedath Panat<sup>2</sup>
+      </p>
+      <p class="mt-1 text-sm text-slate-500"><sup>1</sup>prit.kudale@gmail.com &nbsp;&middot;&nbsp; <sup>2</sup>Vizuara AI Labs</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="static/paper.pdf" class="px-5 py-2.5 rounded-full bg-slate-900 text-white text-sm font-medium hover:bg-slate-700 transition">Paper (PDF)</a>
+        <a href="https://github.com/OmuNaman/ai-music-codec-shortcut" class="px-5 py-2.5 rounded-full bg-slate-900 text-white text-sm font-medium hover:bg-slate-700 transition">Code</a>
+        <a href="#bibtex" class="px-5 py-2.5 rounded-full border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-100 transition">BibTeX</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HEADLINE STATS -->
+  <section class="px-6 pb-4">
+    <div class="mx-auto wrap grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 text-center">
+        <div class="text-3xl font-semibold text-slate-900 serif">8&ndash;16 kHz</div>
+        <div class="mt-1 text-sm text-slate-600">where the shortcut lives, causally localized across the detector family</div>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 text-center">
+        <div class="text-3xl font-semibold text-slate-900 serif">1.0 &rarr; 0.024</div>
+        <div class="mt-1 text-sm text-slate-600">CNN F1 collapse at its fixed threshold under MP3-64 laundering</div>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 text-center">
+        <div class="text-3xl font-semibold text-slate-900 serif">~0 cost</div>
+        <div class="mt-1 text-sm text-slate-600">clean-accuracy cost of restoring out-of-condition robustness</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IN A NUTSHELL -->
+  <section id="nutshell" class="px-6 py-10">
+    <div class="mx-auto wrap">
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 md:p-8">
+        <h2 class="text-xl font-semibold text-slate-900 mb-3">In a nutshell</h2>
+        <p class="text-slate-700 leading-relaxed">
+          Detectors that tell real music from AI-generated music report about 99% accuracy, but a tiny linear model with only ~270 parameters nearly matches them. That is a red flag: the detectors are not "listening" to the music, they are picking up a faint high-frequency fingerprint left by the neural audio codec that generated the audio. We build a benchmark where each "fake" is a codec reconstruction of the <em>same</em> real clip, so the only difference between real and fake is that fingerprint, and we show it lives in the <strong>8&ndash;16 kHz</strong> band. The problem is that real songs are compressed and re-encoded on their way through upload and streaming pipelines, which erases exactly that band, so the detectors collapse in the real world and on generators they have not seen. The good news: the underlying signal still survives (a detector retrained on laundered audio recovers near-perfectly), so the failure is one of generalization, and a simple fix, training with codec augmentation or band-limiting the input, restores robustness at essentially no cost to clean accuracy.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEASER FIGURE -->
+  <section class="px-6 pb-6">
+    <div class="mx-auto wrap">
+      <figure class="text-center">
+        <img src="static/figures/fig1_overview.png" alt="Three-panel overview: matched-provenance construction, shortcut collapse under laundering, and the robust recipe." class="mx-auto rounded-xl shadow-sm border border-slate-200 bg-white" />
+        <figcaption class="mt-3 text-sm text-slate-500">Construction &rarr; collapse &rarr; recovery. The detector relies on an 8&ndash;16 kHz codec artifact that laundering strips; codec augmentation or input band-limiting restores robustness, while a frozen content probe does not.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ABSTRACT -->
+  <section class="px-6 py-10 bg-slate-50 border-y border-slate-200">
+    <div class="mx-auto wrap">
+      <h2 class="text-2xl font-semibold text-slate-900 mb-4 text-center">Abstract</h2>
+      <p class="text-slate-700 leading-relaxed text-justify">
+        AI-generated-music (AIGM) detectors report approximately 99% clean accuracy, and a roughly 270-parameter linear probe nearly matches them, which is strong evidence that the task is solved by a low-level <em>shortcut</em> rather than by musical content. We ask three questions, with a level of statistical rigor absent from prior AIGM work (at least 5 seeds, bootstrap confidence intervals, false-discovery-rate correction): <em>which</em> signal detectors use, <em>whether it survives</em> real-world laundering, and <em>what restores robustness</em>. Using a matched-provenance construction (real music versus neural-codec and vocoder reconstructions of the same clips), a content-blind provenance-only baseline shows the construction removes the differential transcoding-provenance confound (raw AUC 0.80 versus matched 0.81), leaving the generation artifact itself. Across a detector family (linear, CNN, AST, and frozen MERT and CLAP probes) we causally localize the discriminative signal to the 8&ndash;16 kHz band (sub-band probe AUC 0.906; band-ablation &Delta;AUC up to 0.344), and we show that laundering-induced collapse is predicted by signal-side disruption of that band (Spearman &rho; up to 0.701, false-discovery-rate significant, and, for the CNN and CLAP detectors, robust to removing resampling). Lossy transcoding at 64 kbps collapses the convolutional detector at its fixed operating point (F1 0.999 to 0.024, ECE 0.002 to 0.735), and an unseen generator drives a content probe below chance (AUC 0.207), yet an oracle trained on laundered audio recovers AUC 0.9996, which proves the signal survives: the failure is one of generalization, not of signal. Finally, both codec augmentation and input band-limiting restore out-of-condition robustness at approximately zero clean-accuracy cost, whereas a frozen content probe does not. We deliver a causal diagnosis and a validated, deployable recipe.
+      </p>
+    </div>
+  </section>
+
+  <!-- MOTIVATION -->
+  <section id="why" class="px-6 py-12">
+    <div class="mx-auto wrap">
+      <h2 class="text-2xl font-semibold text-slate-900 mb-2">Why 99% accuracy is misleading</h2>
+      <p class="text-slate-700 leading-relaxed mb-6">
+        Two facts sit uneasily together: AIGM detectors are near-perfect on clean audio, yet a ~270-parameter linear probe is almost as good as a deep network. A task a tiny linear model solves is almost certainly being solved by a low-level statistical regularity rather than by musical structure. The open and practically decisive questions are <em>where</em> that regularity lives in the spectrum, whether it <em>survives the real world</em> (every track is transcoded, resampled, loudness-normalized, and re-encoded before a listener hears it), and whether any training fix generalizes beyond the exact corruptions seen in training. The figures below show the deployment threat model and the answer to the "where" question: the discriminative information concentrates in the 8&ndash;16 kHz band, exactly the band that lossy codecs strip first.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <figure class="text-center">
+          <img src="static/figures/fig_laundering.png" alt="Real-world laundering pipeline that erases the high-frequency artifact." class="mx-auto rounded-xl shadow-sm border border-slate-200 bg-white" />
+          <figcaption class="mt-2 text-sm text-slate-500">The upload/streaming pipeline (transcode, resample, loudness, re-encode) progressively erases the 8&ndash;16 kHz artifact the detector relies on.</figcaption>
+        </figure>
+        <figure class="text-center">
+          <img src="static/figures/fig2_band_localization.png" alt="Sub-band probe AUC and per-detector band-ablation reliance." class="mx-auto rounded-xl shadow-sm border border-slate-200 bg-white" />
+          <figcaption class="mt-2 text-sm text-slate-500">Information per band peaks at 8&ndash;16 kHz (AUC 0.906); the artifact-style detectors rely on that band, while the MERT content probe leans on 2&ndash;4 kHz.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section id="approach" class="px-6 py-12 bg-slate-50 border-y border-slate-200">
+    <div class="mx-auto wrap">
+      <h2 class="text-2xl font-semibold text-slate-900 mb-2">Our approach</h2>
+      <p class="text-slate-700 leading-relaxed mb-5">
+        We remove the usual confound by construction: each AI example is a neural-codec or vocoder reconstruction of a specific real clip, so real and fake share content and source provenance and differ only by the generation artifact. We assign each source track (a real clip and all its reconstructions) to one split, preventing content leakage. We then train a detector family spanning the artifact-to-content axis, causally localize each detector's relied-upon frequency band with input band ablations, subject every detector to a 14-operation laundering grid with a model-free signal-side measure of band disruption, and map an out-of-condition robustness frontier, all with multi-seed statistics.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <div class="rounded-lg bg-white border border-slate-200 p-4">
+          <div class="text-sm font-semibold text-slate-900 mb-1">Matched-provenance benchmark</div>
+          <p class="text-sm text-slate-600">Fake = a codec/vocoder reconstruction of the same real clip; the only systematic difference is the artifact. A provenance-only baseline confirms it is confound-clean.</p>
+        </div>
+        <div class="rounded-lg bg-white border border-slate-200 p-4">
+          <div class="text-sm font-semibold text-slate-900 mb-1">Causal band localization</div>
+          <p class="text-sm text-slate-600">Band-stop a trained detector's input and measure the AUC drop; the relied-upon band is the one that hurts most. A model-free Welch measure links band disruption to collapse.</p>
+        </div>
+        <div class="rounded-lg bg-white border border-slate-200 p-4">
+          <div class="text-sm font-semibold text-slate-900 mb-1">Out-of-condition frontier</div>
+          <p class="text-sm text-slate-600">Hold a codec, bitrate, or chain out of training and measure how much robustness each fix recovers, at what clean-accuracy cost. A well-powered negative is an accepted outcome.</p>
+        </div>
+      </div>
+      <figure class="text-center">
+        <img src="static/figures/fig_method.png" alt="Matched-provenance construction, leakage-free split, and the detector family." class="mx-auto rounded-xl shadow-sm border border-slate-200 bg-white" />
+        <figcaption class="mt-2 text-sm text-slate-500">(A) Matched-provenance construction and by-source-track split. (B) The detector family trained on the same data, from a ~270-parameter linear probe to frozen self-supervised content probes.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="px-6 py-12">
+    <div class="mx-auto wrap">
+      <h2 class="text-2xl font-semibold text-slate-900 mb-5">Results</h2>
+      <div class="overflow-x-auto mb-3">
+        <table class="w-full text-sm border-collapse">
+          <thead><tr class="border-b-2 border-slate-300 text-left">
+            <th class="py-2 pr-4 font-semibold">Detector</th>
+            <th class="py-2 pr-4 font-semibold">Params</th>
+            <th class="py-2 pr-4 font-semibold">Clean ROC-AUC &uarr;</th>
+            <th class="py-2 pr-4 font-semibold">Relied band</th>
+            <th class="py-2 pr-4 font-semibold">mp3-64 AUC</th>
+            <th class="py-2 pr-4 font-semibold">mp3-64 F1</th>
+          </tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-200"><td class="py-2 pr-4">Linear probe</td><td class="py-2 pr-4">~270</td><td class="py-2 pr-4">0.942</td><td class="py-2 pr-4">8&ndash;16 kHz</td><td class="py-2 pr-4">0.886</td><td class="py-2 pr-4">0.868</td></tr>
+            <tr class="border-b border-slate-200"><td class="py-2 pr-4 font-semibold">From-scratch CNN</td><td class="py-2 pr-4">~1.6M</td><td class="py-2 pr-4 font-semibold">1.000</td><td class="py-2 pr-4">8&ndash;16 kHz</td><td class="py-2 pr-4">0.824</td><td class="py-2 pr-4 font-semibold">0.024</td></tr>
+            <tr class="border-b border-slate-200"><td class="py-2 pr-4">MERT (frozen) + probe</td><td class="py-2 pr-4">frozen</td><td class="py-2 pr-4">0.981</td><td class="py-2 pr-4">2&ndash;4 kHz</td><td class="py-2 pr-4">0.977</td><td class="py-2 pr-4">0.954</td></tr>
+            <tr class="border-b border-slate-200"><td class="py-2 pr-4">CLAP (frozen) + probe</td><td class="py-2 pr-4">frozen</td><td class="py-2 pr-4">0.977</td><td class="py-2 pr-4">8&ndash;16 kHz</td><td class="py-2 pr-4">0.905</td><td class="py-2 pr-4">0.530</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-slate-500 mb-8">Clean AUC uses test-set bootstrap 95% confidence intervals (seed variance is near zero). The mp3-64 F1 is at the fixed clean-validation threshold and exposes the calibration collapse. All numbers trace to the append-only ledger and the computed analysis record in the repository.</p>
+
+      <div class="space-y-3 text-slate-700 leading-relaxed mb-8">
+        <p><strong>The shortcut is real and frequency-localized.</strong> A ~270-parameter linear probe reaches AUC 0.942 and a from-scratch CNN saturates at 1.000, reproducing the linear-matches-deep paradox. The sub-band probe and input band ablations place the discriminative signal squarely in 8&ndash;16 kHz (sub-band AUC 0.906; CNN band-ablation &Delta;AUC 0.344), with the relied-upon band dominating all non-relied bands for every detector.</p>
+        <p><strong>It does not survive the upload, and the failure is a calibration collapse.</strong> Under MP3-64 the threshold-free AUC degrades modestly for some detectors, but at the fixed operating point the CNN's F1 falls from 0.999 to 0.024 and CLAP's from 0.962 to 0.530, with expected calibration error rising sharply. The deployment failure is driven by miscalibration at the clean threshold as much as by ranking loss.</p>
+        <p><strong>Cross-generator transfer is bounded by artifact similarity.</strong> Holding out one Encodec configuration costs almost nothing (shared architecture), but holding out the Griffin-Lim vocoder drives the MERT content probe to AUC 0.207, an inverted ranking that places the unseen vocoder as more "real" than genuine audio.</p>
+        <p><strong>The signal survives, so the fix is robustness, not abandonment.</strong> An oracle trained and tested on laundered audio reaches AUC 0.9996, proving the discriminative signal is still present. Codec augmentation and input band-limiting restore out-of-condition robustness (recovery 0.94/0.98/0.99) at approximately zero clean-accuracy cost, whereas augmenting a frozen content probe does not (0.15/0.14/0.06).</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <figure class="text-center">
+          <img src="static/figures/fig3_bitrate_degradation.png" alt="AUC vs MP3 bitrate and across codec families." class="mx-auto rounded-xl shadow-sm border border-slate-200 bg-white" />
+          <figcaption class="mt-2 text-sm text-slate-500">Detection degrades as transcoding strips the relied-upon band, across bitrates and codec families.</figcaption>
+        </figure>
+        <figure class="text-center">
+          <img src="static/figures/fig4_h2_mechanism.png" alt="Band disruption versus AUC drop scatter." class="mx-auto rounded-xl shadow-sm border border-slate-200 bg-white" />
+          <figcaption class="mt-2 text-sm text-slate-500">A detector's collapse is predicted by signal-side disruption of its relied-upon band (Spearman &rho; up to 0.701).</figcaption>
+        </figure>
+        <figure class="text-center">
+          <img src="static/figures/fig5_h3_frontier.png" alt="Out-of-condition recovery frontier." class="mx-auto rounded-xl shadow-sm border border-slate-200 bg-white" />
+          <figcaption class="mt-2 text-sm text-slate-500">Codec augmentation and input band-limiting recover the artifact CNN on held-out conditions; a frozen content probe does not.</figcaption>
+        </figure>
+        <figure class="text-center">
+          <img src="static/figures/fig6_crossgen_heatmap.png" alt="Held-out-generator AUC heatmap." class="mx-auto rounded-xl shadow-sm border border-slate-200 bg-white" />
+          <figcaption class="mt-2 text-sm text-slate-500">Held-out-generator AUC: the unseen Griffin-Lim vocoder drives the MERT probe below chance (0.207).</figcaption>
+        </figure>
+        <figure class="text-center md:col-span-2">
+          <img src="static/figures/fig7_controls.png" alt="Provenance-only baseline and identifiability oracle." class="mx-auto rounded-xl shadow-sm border border-slate-200 bg-white" />
+          <figcaption class="mt-2 text-sm text-slate-500">Controls: the construction is confound-clean (raw &asymp; matched &asymp; 0.80), and the signal survives laundering (oracle AUC near 1.0).</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY TAKEAWAYS -->
+  <section id="takeaways" class="px-6 py-12 bg-slate-900 text-slate-100">
+    <div class="mx-auto wrap">
+      <h2 class="text-2xl font-semibold text-white mb-6">Key takeaways</h2>
+      <ul class="space-y-4">
+        <li class="flex gap-3"><span class="text-slate-400 font-bold">1</span><p>Leading AI-music detectors ride a <strong>frequency-localized codec fingerprint in the 8&ndash;16 kHz band</strong>, not musical content; a ~270-parameter linear probe nearly matches a deep network.</p></li>
+        <li class="flex gap-3"><span class="text-slate-400 font-bold">2</span><p>That fingerprint <strong>does not survive real-world laundering</strong>: lossy transcoding collapses the CNN from F1 1.0 to 0.024 at its operating point, and an unseen generator drives a content probe below chance.</p></li>
+        <li class="flex gap-3"><span class="text-slate-400 font-bold">3</span><p>The collapse is a <strong>generalization failure, not a loss of signal</strong>: an oracle trained on laundered audio recovers AUC 0.9996, so the information is still there.</p></li>
+        <li class="flex gap-3"><span class="text-slate-400 font-bold">4</span><p><strong>Codec augmentation or input band-limiting restores robustness</strong> on held-out conditions at approximately zero clean-accuracy cost; switching to a frozen content probe does not.</p></li>
+        <li class="flex gap-3"><span class="text-slate-400 font-bold">5</span><p>The study is built on <strong>matched-provenance construction and statistical rigor</strong> (at least 5 seeds, bootstrap CIs, FDR correction) that prior AIGM-detection work does not reach.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- LIMITATIONS -->
+  <section class="px-6 py-12">
+    <div class="mx-auto wrap">
+      <h2 class="text-2xl font-semibold text-slate-900 mb-3">Limitations &amp; future work</h2>
+      <p class="text-slate-700 leading-relaxed">
+        The real audio is sourced from MP3-encoded FMA-small, so high-frequency band claims are relative within the content present below 16 kHz. The generator panel is neural-codec and vocoder reconstructions, which isolates the artifact cleanly but does not yet include commercial text-to-music systems; extending the matched-provenance construction to such systems is future work. The band-to-laundering correlation is an operation-level statistic with a modest number of operations, which is why the band ablation is the primary causal evidence. The fine-tuned AST is reported as a single-seed exploratory observation and carries no headline claim, and the content-model negative is specific to a frozen probe (a fully fine-tuned content model is untested). Finally, the held-out conditions share a high-frequency-stripping mechanism with the seen MP3 ladder, and recovery is weakest on the most mechanism-novel resample chains.
+      </p>
+    </div>
+  </section>
+
+  <!-- BIBTEX -->
+  <section id="bibtex" class="px-6 py-12 bg-slate-50 border-y border-slate-200">
+    <div class="mx-auto wrap">
+      <h2 class="text-2xl font-semibold text-slate-900 mb-4">BibTeX</h2>
+      <pre class="bg-slate-900 text-slate-100 rounded-xl p-5 text-xs leading-relaxed overflow-x-auto">@misc{kudale2026codecshortcut,
+  title  = {Which Band, and Does It Survive the Upload? Frequency-Localized
+            Shortcuts in AI-Generated-Music Detectors and a Laundering-Robust Recipe},
+  author = {Kudale, Prit and Dwivedi, Naman and Dandekar, Raj and
+            Dandekar, Rajat and Panat, Sreedath},
+  year   = {2026},
+  note   = {Vizuara AI Labs}
+}</pre>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="px-6 py-12 text-center text-sm text-slate-400">
+    <div class="mx-auto wrap space-y-2">
+      <p>Vizuara AI Labs &middot; <a href="https://github.com/OmuNaman/ai-music-codec-shortcut" class="underline decoration-slate-300 hover:text-slate-700">github.com/OmuNaman/ai-music-codec-shortcut</a></p>
+      <p class="text-slate-400">Page design adapted from the
+        <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" class="underline decoration-slate-300 hover:text-slate-700">Academic Project Page Template</a>
+        (Nerfies), used under CC BY-SA 4.0.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

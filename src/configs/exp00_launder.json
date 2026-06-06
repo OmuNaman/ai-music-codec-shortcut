@@ -1,9 +1,0 @@
-{
-  "action": "launder",
-  "tag": "real",
-  "split": "test",
-  "conditions": [
-    "mp3_64",
-    "opus_64"
-  ]
-}
